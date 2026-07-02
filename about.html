@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficAI — About Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+
+
+  <!-- Custom cursor elements -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ripple" id="cursorRipple"></div>
+
+  <!-- ===== STICKY GLASS NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.webp" alt="TrafficAI">
+      </a>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="login.html" class="nav-btn">Sign In</a>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== ABOUT HERO ===== -->
+  <section class="about-hero">
+    <div class="about-hero-bg">
+      <div class="about-hero-gradient"></div>
+      <div class="about-hero-particles" id="heroParticles"></div>
+      <div class="about-hero-road">
+        <div class="about-hero-road-line"></div>
+        <div class="about-hero-road-car ahrc-1"><i class="fas fa-car-side"></i></div>
+        <div class="about-hero-road-car ahrc-2"><i class="fas fa-truck"></i></div>
+        <div class="about-hero-road-car ahrc-3"><i class="fas fa-car-side"></i></div>
+      </div>
+    </div>
+    <div class="container about-hero-content">
+      <span class="section-badge">About Us</span>
+      <h1 class="about-hero-title">We're on a Mission to <span class="gradient-text">Transform</span> Urban Mobility</h1>
+      <p class="about-hero-desc">From a bold idea to a global movement — discover the story behind TrafficAI and the team powering smarter, safer cities worldwide.</p>
+      <div class="about-hero-stats">
+        <div class="ahs-item"><span class="ahs-num" data-target="127">0</span><span class="ahs-label">Cities</span></div>
+        <div class="ahs-item"><span class="ahs-num" data-target="500">0</span><span class="ahs-label">Team Members</span></div>
+        <div class="ahs-item"><span class="ahs-num" data-target="12">0</span><span class="ahs-label">Countries</span></div>
+        <div class="ahs-item"><span class="ahs-num" data-target="99">0</span><span class="ahs-label">% Satisfaction</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPANY STORY ===== -->
+  <section class="about-story">
+    <div class="container">
+      <div class="story-wrapper">
+        <div class="story-visual">
+          <div class="story-image-card">
+            <div class="story-image-glow"></div>
+            <div class="story-image-content">
+              <i class="fas fa-lightbulb"></i>
+              <span>Founded in 2020</span>
+            </div>
+            <div class="story-float-icon sfi-1"><i class="fas fa-robot"></i></div>
+            <div class="story-float-icon sfi-2"><i class="fas fa-brain"></i></div>
+            <div class="story-float-icon sfi-3"><i class="fas fa-chart-network"></i></div>
+          </div>
+        </div>
+        <div class="story-text">
+          <span class="section-badge">Our Story</span>
+          <h2 class="section-title">Company <span class="gradient-text">Story</span></h2>
+          <p class="story-para">TrafficAI was born in 2020 when a team of AI researchers and traffic engineers came together with a shared frustration: cities were spending billions on infrastructure but still relying on outdated traffic management systems. We saw an opportunity to apply cutting-edge deep learning to one of the most universal urban problems — traffic congestion.</p>
+          <p class="story-para">What started as a research project at Stanford University quickly evolved into a full-fledged platform after a successful pilot with the City of Palo Alto reduced intersection wait times by 34% in just two weeks. Today, TrafficAI powers traffic management in over 127 cities across 12 countries, processing billions of data points daily to keep urban traffic flowing smoothly.</p>
+          <div class="story-milestones">
+            <div class="sm-item"><span class="sm-num">127+</span><span class="sm-label">Cities Deployed</span></div>
+            <div class="sm-item"><span class="sm-num">40%</span><span class="sm-label">Avg. Congestion Reduction</span></div>
+            <div class="sm-item"><span class="sm-num">15B+</span><span class="sm-label">Data Points Daily</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISSION & VISION ===== -->
+  <section class="about-mission-vision">
+    <div class="container">
+      <div class="mv-grid">
+        <div class="mv-card mission-card">
+          <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>To make urban mobility seamless, safe, and sustainable by harnessing the power of artificial intelligence — enabling cities to move more people, faster, with less environmental impact.</p>
+          <div class="mv-tags">
+            <span>Innovation</span>
+            <span>Sustainability</span>
+            <span>Safety</span>
+          </div>
+        </div>
+        <div class="mv-card vision-card">
+          <div class="mv-icon"><i class="fas fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>A world where traffic congestion is a thing of the past. Where every commute is predictable, every emergency vehicle reaches its destination in record time, and every city breathes easier with cleaner air.</p>
+          <div class="mv-tags">
+            <span>Zero Congestion</span>
+            <span>Smart Cities</span>
+            <span>Green Future</span>
+          </div>
+        </div>
+      </div>
+      <div class="mv-quote">
+        <i class="fas fa-quote-left"></i>
+        <p>"We believe that technology should serve humanity — and there's no greater service than giving people back their most precious resource: time."</p>
+        <span>— Dr. Elena Vasquez, CEO & Co-Founder</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELINE ===== -->
+  <section class="about-timeline">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Timeline</span>
+        <h2 class="section-title">Our <span class="gradient-text">Journey</span></h2>
+        <p class="section-desc">From concept to global impact — the key milestones that shaped TrafficAI.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-item">
+          <div class="tl-dot"><span></span></div>
+          <div class="tl-content">
+            <span class="tl-year">2020</span>
+            <h4>The Spark</h4>
+            <p>Founded in a Stanford dorm room. Initial research proves AI can reduce traffic signal wait times by 30%+.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"><span></span></div>
+          <div class="tl-content">
+            <span class="tl-year">2021</span>
+            <h4>First Pilot</h4>
+            <p>Deployed in Palo Alto, CA. 34% congestion reduction. $2M seed round led by BlueRun Ventures.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"><span></span></div>
+          <div class="tl-content">
+            <span class="tl-year">2022</span>
+            <h4>Scale Up</h4>
+            <p>Expanded to 15 cities. Launched AI prediction engine. Series A: $18M. Team grew to 85.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"><span></span></div>
+          <div class="tl-content">
+            <span class="tl-year">2023</span>
+            <h4>Global Reach</h4>
+            <p>Entered APAC and EMEA markets. Smart parking module launched. 50+ cities, 300+ team members.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"><span></span></div>
+          <div class="tl-content">
+            <span class="tl-year">2024</span>
+            <h4>Industry Leader</h4>
+            <p>Emergency vehicle priority system recognized by UN Smart Cities initiative. Series B: $80M. 85 cities.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"><span></span></div>
+          <div class="tl-content">
+            <span class="tl-year">2025</span>
+            <h4>AI Breakthrough</h4>
+            <p>Launched next-gen deep traffic prediction model with 98% accuracy. Reached 110 cities globally.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-dot"><span></span></div>
+          <div class="tl-content">
+            <span class="tl-year">2026</span>
+            <h4>Today</h4>
+            <p>127+ cities, 500+ team members, 12 countries. Continuing to innovate and expand our mission.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUR TEAM ===== -->
+  <section class="about-team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Our Team</span>
+        <h2 class="section-title">Meet the <span class="gradient-text">Minds</span> Behind TrafficAI</h2>
+        <p class="section-desc">A diverse team of engineers, researchers, and visionaries committed to reimagining urban mobility.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-img">
+            <img src="images/women1.webp" alt="Dr. Elena Vasquez" class="team-img-photo">
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-info">
+            <h4>Dr. Elena Vasquez</h4>
+            <span class="team-role">CEO & Co-Founder</span>
+            <p>Former Stanford AI professor. 15+ years in machine learning research with 40+ publications.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="images/women2.webp" alt="Marcus Tanaka" class="team-img-photo">
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-info">
+            <h4>Marcus Tanaka</h4>
+            <span class="team-role">CTO & Co-Founder</span>
+            <p>Distributed systems architect. Previously led infrastructure engineering at Uber ATG.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="images/man1.webp" alt="Sarah Okafor" class="team-img-photo">
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-info">
+            <h4>Sarah Okafor</h4>
+            <span class="team-role">Chief Product Officer</span>
+            <p>10+ years in urban tech. Former Head of Product at Waze. Passionate about city-scale impact.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="images/man2.webp" alt="Dr. Raj Patel" class="team-img-photo">
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-info">
+            <h4>Dr. Raj Patel</h4>
+            <span class="team-role">Head of AI Research</span>
+            <p>PhD in Computer Vision. Led teams at DeepMind and Waymo. Specializes in predictive modeling.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="images/man4.webp" alt="Aisha Al-Rashid" class="team-img-photo">
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-info">
+            <h4>Aisha Al-Rashid</h4>
+            <span class="team-role">VP of Engineering</span>
+            <p>Full-stack infrastructure expert. Built scalable IoT platforms processing millions of events per second.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-img">
+            <img src="images/man3.webp" alt="James Mitchell" class="team-img-photo">
+            <div class="team-social">
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+              <a href="404.html"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="team-info">
+            <h4>James Mitchell</h4>
+            <span class="team-role">VP of Strategic Partnerships</span>
+            <p>Former director at Siemens Mobility. Deep relationships with municipal governments worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SMART CITIES ===== -->
+  <section class="about-smart-cities">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Smart Cities</span>
+        <h2 class="section-title">Building the <span class="gradient-text">Cities</span> of Tomorrow</h2>
+        <p class="section-desc">Our technology integrates with every facet of urban infrastructure to create truly intelligent cities.</p>
+      </div>
+      <div class="sc-showcase">
+        <div class="sc-visual">
+          <div class="sc-city">
+            <div class="sc-building" style="height:160px;left:5%"></div>
+            <div class="sc-building" style="height:220px;left:18%"></div>
+            <div class="sc-building" style="height:280px;left:30%"></div>
+            <div class="sc-building" style="height:180px;left:43%"></div>
+            <div class="sc-building" style="height:310px;left:55%"></div>
+            <div class="sc-building" style="height:200px;left:68%"></div>
+            <div class="sc-building" style="height:250px;left:80%"></div>
+            <div class="sc-building" style="height:150px;left:92%"></div>
+            <div class="sc-connection" style="top:40%;left:18%"></div>
+            <div class="sc-connection" style="top:30%;left:55%"></div>
+            <div class="sc-connection" style="top:55%;left:43%"></div>
+            <div class="sc-node" style="top:40%;left:18%"><div class="sc-pulse"></div></div>
+            <div class="sc-node" style="top:30%;left:55%"><div class="sc-pulse"></div></div>
+            <div class="sc-node" style="top:55%;left:43%"><div class="sc-pulse"></div></div>
+            <div class="sc-data-flow" style="top:42%;left:20%;width:35%"></div>
+            <div class="sc-data-flow" style="top:32%;left:57%;width:25%"></div>
+          </div>
+        </div>
+        <div class="sc-features">
+          <div class="scf-item">
+            <i class="fas fa-traffic-light"></i>
+            <div>
+              <h4>Adaptive Signals</h4>
+              <p>AI-optimized traffic lights that respond to real-time conditions across the entire city grid.</p>
+            </div>
+          </div>
+          <div class="scf-item">
+            <i class="fas fa-parking"></i>
+            <div>
+              <h4>Smart Parking</h4>
+              <p>Real-time parking availability with AI-powered demand prediction and dynamic pricing.</p>
+            </div>
+          </div>
+          <div class="scf-item">
+            <i class="fas fa-bus"></i>
+            <div>
+              <h4>Transit Integration</h4>
+              <p>Connected public transit systems with real-time scheduling and adaptive routing.</p>
+            </div>
+          </div>
+          <div class="scf-item">
+            <i class="fas fa-leaf"></i>
+            <div>
+              <h4>Eco-Routing</h4>
+              <p>Green routing algorithms that reduce emissions by optimizing traffic flow and reducing idle times.</p>
+            </div>
+          </div>
+          <div class="scf-item">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+              <h4>Safety Systems</h4>
+              <p>AI-powered surveillance and predictive analytics to prevent accidents and improve response times.</p>
+            </div>
+          </div>
+          <div class="scf-item">
+            <i class="fas fa-chart-pie"></i>
+            <div>
+              <h4>City Analytics</h4>
+              <p>Comprehensive data dashboards that give city planners actionable insights for better decision-making.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section class="about-achievements">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Achievements</span>
+        <h2 class="section-title">Our <span class="gradient-text">Impact</span> by the Numbers</h2>
+        <p class="section-desc">Measurable results that demonstrate the power of AI-driven traffic management.</p>
+      </div>
+      <div class="achievement-grid">
+        <div class="achievement-card">
+          <div class="ach-icon"><i class="fas fa-clock"></i></div>
+          <span class="ach-num" data-target="40">0</span>
+          <span class="ach-unit">%</span>
+          <p class="ach-label">Average Congestion Reduction</p>
+          <div class="ach-progress"><div class="ach-progress-bar" style="width:40%"></div></div>
+        </div>
+        <div class="achievement-card">
+          <div class="ach-icon"><i class="fas fa-ambulance"></i></div>
+          <span class="ach-num" data-target="50">0</span>
+          <span class="ach-unit">%</span>
+          <p class="ach-label">Faster Emergency Response</p>
+          <div class="ach-progress"><div class="ach-progress-bar" style="width:50%"></div></div>
+        </div>
+        <div class="achievement-card">
+          <div class="ach-icon"><i class="fas fa-smog"></i></div>
+          <span class="ach-num" data-target="25">0</span>
+          <span class="ach-unit">%</span>
+          <p class="ach-label">Emissions Reduction</p>
+          <div class="ach-progress"><div class="ach-progress-bar" style="width:25%"></div></div>
+        </div>
+        <div class="achievement-card">
+          <div class="ach-icon"><i class="fas fa-car"></i></div>
+          <span class="ach-num" data-target="2.5">0</span>
+          <span class="ach-unit">M+</span>
+          <p class="ach-label">Vehicles Optimized Daily</p>
+          <div class="ach-progress"><div class="ach-progress-bar" style="width:85%"></div></div>
+        </div>
+        <div class="achievement-card">
+          <div class="ach-icon"><i class="fas fa-city"></i></div>
+          <span class="ach-num" data-target="127">0</span>
+          <span class="ach-unit">+</span>
+          <p class="ach-label">Smart Cities Deployed</p>
+          <div class="ach-progress"><div class="ach-progress-bar" style="width:85%"></div></div>
+        </div>
+        <div class="achievement-card">
+          <div class="ach-icon"><i class="fas fa-trophy"></i></div>
+          <span class="ach-num" data-target="15">0</span>
+          <span class="ach-unit">+</span>
+          <p class="ach-label">Industry Awards</p>
+          <div class="ach-progress"><div class="ach-progress-bar" style="width:60%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GLOBAL PRESENCE ===== -->
+  <section class="about-global">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Global Presence</span>
+        <h2 class="section-title">Worldwide <span class="gradient-text">Reach</span></h2>
+        <p class="section-desc">TrafficAI is deployed across 12 countries, making roads safer and smarter on every continent.</p>
+      </div>
+      <div class="global-map">
+        <div class="global-map-bg">
+          <div class="gm-grid"></div>
+          <div class="gm-marker" style="top:30%;left:25%"><div class="gm-pulse"></div><span>San Francisco</span></div>
+          <div class="gm-marker" style="top:35%;left:38%"><div class="gm-pulse"></div><span>New York</span></div>
+          <div class="gm-marker" style="top:28%;left:20%"><div class="gm-pulse"></div><span>Los Angeles</span></div>
+          <div class="gm-marker" style="top:55%;left:30%"><div class="gm-pulse"></div><span>Bogotá</span></div>
+          <div class="gm-marker" style="top:32%;left:48%"><div class="gm-pulse"></div><span>London</span></div>
+          <div class="gm-marker" style="top:25%;left:52%"><div class="gm-pulse"></div><span>Stockholm</span></div>
+          <div class="gm-marker" style="top:40%;left:55%"><div class="gm-pulse"></div><span>Dubai</span></div>
+          <div class="gm-marker" style="top:28%;left:65%"><div class="gm-pulse"></div><span>Seoul</span></div>
+          <div class="gm-marker" style="top:35%;left:70%"><div class="gm-pulse"></div><span>Tokyo</span></div>
+          <div class="gm-marker" style="top:55%;left:68%"><div class="gm-pulse"></div><span>Singapore</span></div>
+          <div class="gm-marker" style="top:60%;left:80%"><div class="gm-pulse"></div><span>Sydney</span></div>
+          <div class="gm-marker" style="top:50%;left:78%"><div class="gm-pulse"></div><span>Melbourne</span></div>
+          <div class="gm-marker" style="top:45%;left:48%"><div class="gm-pulse"></div><span>Berlin</span></div>
+          <div class="gm-connection" style="top:30%;left:25%;width:13%;transform:rotate(15deg)"></div>
+          <div class="gm-connection" style="top:32%;left:38%;width:10%;transform:rotate(-5deg)"></div>
+          <div class="gm-connection" style="top:28%;left:48%;width:24%;transform:rotate(5deg)"></div>
+          <div class="gm-connection" style="top:40%;left:55%;width:10%;transform:rotate(-20deg)"></div>
+          <div class="gm-connection" style="top:28%;left:65%;width:7%;transform:rotate(10deg)"></div>
+          <div class="gm-connection" style="top:35%;left:70%;width:8%;transform:rotate(-15deg)"></div>
+        </div>
+      </div>
+      <div class="global-stats">
+        <div class="gs-item"><strong>12</strong> Countries</div>
+        <div class="gs-item"><strong>127+</strong> Cities</div>
+        <div class="gs-item"><strong>6</strong> Continents</div>
+        <div class="gs-item"><strong>15B+</strong> Daily Data Points</div>
+        <div class="gs-item"><strong>99.97%</strong> Uptime</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PARTNERS ===== -->
+  <section class="about-partners">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Partners</span>
+        <h2 class="section-title">Trusted by <span class="gradient-text">Industry Leaders</span></h2>
+        <p class="section-desc">We collaborate with the world's leading technology companies, research institutions, and government agencies.</p>
+      </div>
+      <div class="partners-grid">
+        <div class="partner-card"><i class="fab fa-microsoft"></i><span>Microsoft</span></div>
+        <div class="partner-card"><i class="fab fa-aws"></i><span>AWS</span></div>
+        <div class="partner-card"><i class="fab fa-google"></i><span>Google Cloud</span></div>
+        <div class="partner-card"><i class="fas fa-microchip"></i><span>NVIDIA</span></div>
+        <div class="partner-card"><i class="fas fa-university"></i><span>Stanford</span></div>
+        <div class="partner-card"><i class="fas fa-university"></i><span>MIT</span></div>
+        <div class="partner-card"><i class="fas fa-city"></i><span>Siemens</span></div>
+        <div class="partner-card"><i class="fas fa-road"></i><span>Cisco</span></div>
+        <div class="partner-card"><i class="fas fa-satellite-dish"></i><span>Vodafone</span></div>
+        <div class="partner-card"><i class="fas fa-shield-alt"></i><span>Palantir</span></div>
+        <div class="partner-card"><i class="fas fa-chart-line"></i><span>Deloitte</span></div>
+        <div class="partner-card"><i class="fas fa-globe"></i><span>United Nations</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="about-cta">
+    <div class="container">
+      <div class="cta-wrapper">
+        <div class="cta-bg-shapes">
+          <span></span><span></span><span></span>
+        </div>
+        <h2>Ready to Transform Your City?</h2>
+        <p>Join 127+ cities worldwide that trust TrafficAI to make their roads smarter, safer, and more efficient.</p>
+        <div class="cta-buttons">
+          <a href="contact.html" class="btn btn-primary">Get in Touch <i class="fas fa-arrow-right"></i></a>
+          <a href="404.html" class="btn btn-outline">See Live Demo <i class="fas fa-play-circle"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <div class="footer-grid-bg"></div>
+      <div class="footer-road-lines">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="footer-float-icons">
+        <i class="fas fa-traffic-light"></i>
+        <i class="fas fa-car"></i>
+        <i class="fas fa-robot"></i>
+        <i class="fas fa-satellite-dish"></i>
+        <i class="fas fa-map-marked-alt"></i>
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="footer-newsletter">
+        <div class="newsletter-content">
+          <h3>Stay Ahead of the Curve</h3>
+          <p>Get the latest smart city insights and product updates delivered to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-wrap">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/logo.webp" alt="TrafficAI">
+          </div>
+          <p>Smart traffic management powered by artificial intelligence. Making cities safer, cleaner, and more efficient.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <a href="404.html" style="color:inherit;text-decoration:none"><h4>Product</h4></a>
+          <ul>
+            <li><a href="404.html">Features</a></li>
+            <li><a href="404.html">Pricing</a></li>
+            <li><a href="404.html">Dashboard</a></li>
+            <li><a href="404.html">Integrations</a></li>
+            <li><a href="404.html">API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html">Home</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Documentation</a></li>
+            <li><a href="404.html">FAQ</a></li>
+            <li><a href="404.html">Status</a></li>
+            <li><a href="404.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="404.html">Terms of Service</a></li>
+            <li><a href="404.html">Cookie Policy</a></li>
+            <li><a href="404.html">GDPR</a></li>
+            <li><a href="404.html">SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TrafficAI. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4361ee" />
+        <stop offset="100%" stop-color="#f72585" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <script src="js/app.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/slider.js"></script>
+</body>
+</html>

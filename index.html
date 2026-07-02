@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficAI — Smart Traffic Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+
+
+  <!-- Custom cursor elements -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ripple" id="cursorRipple"></div>
+
+  <!-- ===== STICKY GLASS NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.webp" alt="TrafficAI">
+      </a>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="login.html" class="nav-btn">Sign In</a>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO VIDEO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <!-- Video -->
+      <div class="hero-video-wrapper">
+        <video class="hero-video" autoplay muted loop playsinline poster="logo.webp">
+          <source src="home.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-overlay"></div>
+      </div>
+
+      <!-- Gradient circles -->
+      <div class="hero-gradient-circle hgc-1"></div>
+      <div class="hero-gradient-circle hgc-2"></div>
+      <div class="hero-gradient-circle hgc-3"></div>
+
+      <!-- Floating icons -->
+      <div class="hero-floating-icons">
+        <div class="float-icon fi-1"><i class="fas fa-traffic-light"></i></div>
+        <div class="float-icon fi-2"><i class="fas fa-car"></i></div>
+        <div class="float-icon fi-3"><i class="fas fa-robot"></i></div>
+        <div class="float-icon fi-4"><i class="fas fa-satellite-dish"></i></div>
+        <div class="float-icon fi-5"><i class="fas fa-map-marked-alt"></i></div>
+        <div class="float-icon fi-6"><i class="fas fa-shield-alt"></i></div>
+        <div class="float-icon fi-7"><i class="fas fa-chart-line"></i></div>
+        <div class="float-icon fi-8"><i class="fas fa-parking"></i></div>
+      </div>
+
+      <!-- City skyline -->
+      <div class="hero-city">
+        <div class="city-building" style="height:180px;width:40px;left:5%"></div>
+        <div class="city-building" style="height:250px;width:55px;left:12%"></div>
+        <div class="city-building" style="height:140px;width:35px;left:20%"></div>
+        <div class="city-building" style="height:300px;width:60px;left:27%"></div>
+        <div class="city-building" style="height:200px;width:45px;left:35%"></div>
+        <div class="city-building" style="height:280px;width:50px;left:42%"></div>
+        <div class="city-building" style="height:160px;width:38px;left:50%"></div>
+        <div class="city-building" style="height:320px;width:65px;left:56%"></div>
+        <div class="city-building" style="height:220px;width:42px;left:64%"></div>
+        <div class="city-building" style="height:180px;width:35px;left:72%"></div>
+        <div class="city-building" style="height:290px;width:55px;left:78%"></div>
+        <div class="city-building" style="height:240px;width:48px;left:85%"></div>
+        <div class="city-building" style="height:150px;width:32px;left:92%"></div>
+      </div>
+
+      <!-- Road -->
+      <div class="hero-road">
+        <div class="hero-road-surface"></div>
+        <div class="hero-road-glow"></div>
+        <div class="hero-road-markings">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Moving cars -->
+      <div class="hero-cars">
+        <div class="hero-car car-1"><i class="fas fa-car-side"></i></div>
+        <div class="hero-car car-2"><i class="fas fa-truck"></i></div>
+        <div class="hero-car car-3"><i class="fas fa-car-side"></i></div>
+        <div class="hero-car car-4"><i class="fas fa-truck"></i></div>
+        <div class="hero-car car-5"><i class="fas fa-car-side"></i></div>
+        <div class="hero-car car-6"><i class="fas fa-truck"></i></div>
+        <div class="hero-car car-7"><i class="fas fa-car-side"></i></div>
+        <div class="hero-car car-8"><i class="fas fa-motorcycle"></i></div>
+        <div class="hero-car car-9 hero-ambulance">
+          <i class="fas fa-ambulance"></i>
+          <span class="ambulance-siren"></span>
+        </div>
+      </div>
+
+      <!-- Traffic lights -->
+      <div class="hero-traffic-lights">
+        <div class="htl-pole" style="left:45%">
+          <div class="htl-box"><span class="htl-red"></span><span class="htl-yellow"></span><span class="htl-green"></span></div>
+        </div>
+        <div class="htl-pole" style="left:70%">
+          <div class="htl-box"><span class="htl-red"></span><span class="htl-yellow"></span><span class="htl-green"></span></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge">Powered by Artificial Intelligence</span>
+      <h1 class="hero-title">Smarter Roads<br><span class="gradient-text">Safer Cities</span></h1>
+      <p class="hero-desc">Reduce congestion by 40% with AI-powered traffic optimization, real-time monitoring, and intelligent signal synchronization.</p>
+      <div class="hero-buttons">
+        <a href="404.html" class="btn btn-primary">Explore System <i class="fas fa-arrow-right"></i></a>
+        <a href="404.html" class="btn btn-outline">Watch Demo <i class="fas fa-play-circle"></i></a>
+      </div>
+      <div class="hero-stats-mini">
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="127">0</span>
+          <span class="hero-stat-label">Cities Deployed</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="40">0</span>
+          <span class="hero-stat-label">% Congestion Reduced</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" data-count="99">0</span>
+          <span class="hero-stat-label">% Uptime</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLOATING STATISTICS ===== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card card-enhanced">
+          <div class="stat-progress-ring">
+            <svg viewBox="0 0 120 120" class="stat-ring-svg">
+              <circle cx="60" cy="60" r="52" class="stat-ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="stat-ring-fill" data-progress="85" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="stat-icon"><i class="fas fa-city"></i></div>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number glow-number" data-target="500">0</span>
+            <span class="stat-plus">+</span>
+          </div>
+          <p class="stat-label">Smart Cities</p>
+        </div>
+        <div class="stat-card card-enhanced">
+          <div class="stat-progress-ring">
+            <svg viewBox="0 0 120 120" class="stat-ring-svg">
+              <circle cx="60" cy="60" r="52" class="stat-ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="stat-ring-fill" data-progress="92" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="stat-icon"><i class="fas fa-road"></i></div>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number glow-number" data-target="12000">0</span>
+            <span class="stat-plus">+</span>
+          </div>
+          <p class="stat-label">Intersections</p>
+        </div>
+        <div class="stat-card card-enhanced">
+          <div class="stat-progress-ring">
+            <svg viewBox="0 0 120 120" class="stat-ring-svg">
+              <circle cx="60" cy="60" r="52" class="stat-ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="stat-ring-fill" data-progress="78" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="stat-icon"><i class="fas fa-car"></i></div>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number glow-number" data-target="2.5">0</span>
+            <span class="stat-plus">M+</span>
+          </div>
+          <p class="stat-label">Vehicles Tracked</p>
+        </div>
+        <div class="stat-card card-enhanced">
+          <div class="stat-progress-ring">
+            <svg viewBox="0 0 120 120" class="stat-ring-svg">
+              <circle cx="60" cy="60" r="52" class="stat-ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="stat-ring-fill" data-progress="95" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number glow-number" data-target="35">0</span>
+            <span class="stat-plus">%</span>
+          </div>
+          <p class="stat-label">Avg. Time Saved</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">AI Features</span>
+        <h2 class="section-title">Intelligent Traffic <span class="gradient-text">Solutions</span></h2>
+        <p class="section-desc">Our AI-driven platform provides comprehensive traffic management tools for modern cities.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-robot"></i></div>
+          <img src="images/image.webp" alt="AI Traffic Prediction" class="feature-img">
+          <h3>AI Traffic Prediction</h3>
+          <p>Deep learning models predict traffic patterns with 98% accuracy, enabling proactive management.</p>
+          <a href="404.html" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-video"></i></div>
+          <img src="images/image_1.webp" alt="Camera Analytics" class="feature-img">
+          <h3>Camera Analytics</h3>
+          <p>Real-time video processing with computer vision for vehicle detection and classification.</p>
+          <a href="404.html" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <img src="images/image_2.webp" alt="Real-time Dashboard" class="feature-img">
+          <h3>Real-time Dashboard</h3>
+          <p>Comprehensive live dashboard with customizable widgets and instant alerts.</p>
+          <a href="404.html" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-parking"></i></div>
+          <img src="images/image_3.webp" alt="Smart Parking" class="feature-img">
+          <h3>Smart Parking</h3>
+          <p>AI-powered parking management with real-time availability and predictive occupancy.</p>
+          <a href="404.html" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-traffic-light"></i></div>
+          <img src="images/image_4.webp" alt="Signal Sync" class="feature-img">
+          <h3>Signal Sync</h3>
+          <p>Adaptive signal control that optimizes traffic flow across entire city corridors.</p>
+          <a href="404.html" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+          <img src="images/image_5.webp" alt="Emergency Priority" class="feature-img">
+          <h3>Emergency Priority</h3>
+          <p>Automatic green wave corridors for emergency vehicles, reducing response times by 50%.</p>
+          <a href="404.html" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ENHANCED 3D CARDS — Glow Border · Animated Icon · Hover Video ===== -->
+  <section class="features" style="background:var(--dark)">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">3D Cards</span>
+        <h2 class="section-title">Enhanced <span class="gradient-text">Card</span> Components</h2>
+        <p class="section-desc">Each card features 3D perspective tilt, animated glow border, continuously animated icons, and hover-triggered video backgrounds.</p>
+      </div>
+      <div class="cards-3d-grid">
+        <div class="card-3d" data-video="https://cdn.coverr.co/videos/coverr-highway-traffic-at-night-5612/1080p.mp4">
+          <video class="card-3d-video" src="https://cdn.coverr.co/videos/coverr-highway-traffic-at-night-5612/1080p.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="card-3d-video-overlay"></div>
+          <div class="card-3d-shine"></div>
+          <div class="card-3d-content">
+            <div class="card-3d-icon pulse"><i class="fas fa-robot"></i></div>
+            <h3 class="card-3d-title">AI Traffic Prediction</h3>
+            <p class="card-3d-desc">Deep learning models predict traffic patterns with 98% accuracy, enabling proactive management across your entire city network.</p>
+            <a href="404.html" class="card-3d-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="card-3d" data-video="https://cdn.coverr.co/videos/coverr-cars-on-highway-at-sunset-5766/1080p.mp4">
+          <video class="card-3d-video" src="https://cdn.coverr.co/videos/coverr-cars-on-highway-at-sunset-5766/1080p.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="card-3d-video-overlay"></div>
+          <div class="card-3d-shine"></div>
+          <div class="card-3d-content">
+            <div class="card-3d-icon bounce"><i class="fas fa-video"></i></div>
+            <h3 class="card-3d-title">Camera Analytics</h3>
+            <p class="card-3d-desc">Real-time video processing with computer vision for vehicle detection, classification, and incident response automation.</p>
+            <a href="404.html" class="card-3d-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="card-3d" data-video="https://cdn.coverr.co/videos/coverr-city-traffic-at-sunset-4248/1080p.mp4">
+          <video class="card-3d-video" src="https://cdn.coverr.co/videos/coverr-city-traffic-at-sunset-4248/1080p.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="card-3d-video-overlay"></div>
+          <div class="card-3d-shine"></div>
+          <div class="card-3d-content">
+            <div class="card-3d-icon rotate"><i class="fas fa-chart-line"></i></div>
+            <h3 class="card-3d-title">Real-time Dashboard</h3>
+            <p class="card-3d-desc">Comprehensive live dashboard with customizable widgets, instant alerts, and city-wide traffic visualization tools.</p>
+            <a href="404.html" class="card-3d-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="card-3d" data-video="https://cdn.coverr.co/videos/coverr-traffic-jam-on-highway-4426/1080p.mp4">
+          <video class="card-3d-video" src="https://cdn.coverr.co/videos/coverr-traffic-jam-on-highway-4426/1080p.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="card-3d-video-overlay"></div>
+          <div class="card-3d-shine"></div>
+          <div class="card-3d-content">
+            <div class="card-3d-icon shake"><i class="fas fa-parking"></i></div>
+            <h3 class="card-3d-title">Smart Parking</h3>
+            <p class="card-3d-desc">AI-powered parking management with real-time availability tracking, predictive occupancy, and contactless payments.</p>
+            <a href="404.html" class="card-3d-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="card-3d" data-video="https://cdn.coverr.co/videos/coverr-night-traffic-on-highway-5439/1080p.mp4">
+          <video class="card-3d-video" src="https://cdn.coverr.co/videos/coverr-night-traffic-on-highway-5439/1080p.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="card-3d-video-overlay"></div>
+          <div class="card-3d-shine"></div>
+          <div class="card-3d-content">
+            <div class="card-3d-icon glow"><i class="fas fa-traffic-light"></i></div>
+            <h3 class="card-3d-title">Signal Sync</h3>
+            <p class="card-3d-desc">Adaptive signal control that optimizes traffic flow across entire city corridors using real-time data.</p>
+            <a href="404.html" class="card-3d-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="card-3d" data-video="https://cdn.coverr.co/videos/coverr-emergency-vehicle-with-lights-flashing-5925/1080p.mp4">
+          <video class="card-3d-video" src="https://cdn.coverr.co/videos/coverr-emergency-vehicle-with-lights-flashing-5925/1080p.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="card-3d-video-overlay"></div>
+          <div class="card-3d-shine"></div>
+          <div class="card-3d-content">
+            <div class="card-3d-icon float"><i class="fas fa-shield-alt"></i></div>
+            <h3 class="card-3d-title">Emergency Priority</h3>
+            <p class="card-3d-desc">Automatic green wave corridors for emergency vehicles, reducing response times by up to 50%.</p>
+            <a href="404.html" class="card-3d-link">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE TRAFFIC DASHBOARD ===== -->
+  <section class="dashboard" id="dashboard">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Live Dashboard</span>
+        <h2 class="section-title">Real-Time <span class="gradient-text">Traffic Control</span> Center</h2>
+        <p class="section-desc">Monitor and manage your city's traffic infrastructure from a single, powerful dashboard.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-card dash-card-large">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-map-marked-alt"></i> Traffic Map</h3>
+            <span class="live-badge"><i class="fas fa-circle"></i> LIVE</span>
+          </div>
+          <div class="dash-map">
+            <div class="map-heatmap-overlay"></div>
+            <div class="map-grid">
+              <div class="map-node" style="top:20%;left:30%"><div class="node-pulse"></div></div>
+              <div class="map-node" style="top:40%;left:55%"><div class="node-pulse"></div></div>
+              <div class="map-node" style="top:60%;left:25%"><div class="node-pulse"></div></div>
+              <div class="map-node" style="top:30%;left:70%"><div class="node-pulse"></div></div>
+              <div class="map-node" style="top:70%;left:65%"><div class="node-pulse"></div></div>
+              <div class="map-node" style="top:50%;left:40%"><div class="node-pulse" style="background:#ef4444;animation-delay:0.5s"></div></div>
+              <div class="map-node" style="top:45%;left:75%"><div class="node-pulse" style="background:#eab308;animation-delay:1s"></div></div>
+              <div class="map-road h" style="top:25%;left:10%;width:80%"></div>
+              <div class="map-road h" style="top:35%;left:10%;width:80%"></div>
+              <div class="map-road h" style="top:55%;left:10%;width:80%"></div>
+              <div class="map-road h" style="top:65%;left:10%;width:80%"></div>
+              <div class="map-road v" style="top:10%;left:35%;height:80%"></div>
+              <div class="map-road v" style="top:10%;left:55%;height:80%"></div>
+              <div class="map-road v" style="top:10%;left:75%;height:80%"></div>
+              <div class="map-car" style="top:23%;left:15%"><i class="fas fa-car"></i></div>
+              <div class="map-car" style="top:33%;left:45%"><i class="fas fa-truck"></i></div>
+              <div class="map-car" style="top:53%;left:25%"><i class="fas fa-car"></i></div>
+              <div class="map-car" style="top:63%;left:60%"><i class="fas fa-motorcycle"></i></div>
+              <div class="map-car" style="top:33%;left:70%"><i class="fas fa-ambulance" style="color:#ef4444"></i></div>
+            </div>
+            <div class="map-legend">
+              <span class="map-legend-dot" style="background:#22c55e"></span>
+              <span class="map-legend-dot" style="background:#eab308"></span>
+              <span class="map-legend-dot" style="background:#ef4444"></span>
+            </div>
+          </div>
+          <div class="dash-map-stats">
+            <div class="dash-map-stat"><span class="dms-value counter-value" data-target="1247">0</span> Vehicles</div>
+            <div class="dash-map-stat"><span class="dms-value green counter-value" data-target="23">0</span> Free Flow</div>
+            <div class="dash-map-stat"><span class="dms-value yellow counter-value" data-target="8">0</span> Moderate</div>
+            <div class="dash-map-stat"><span class="dms-value red counter-value" data-target="3">0</span> Congested</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-chart-line"></i> Traffic Volume</h3>
+            <span class="live-badge"><i class="fas fa-circle"></i> LIVE</span>
+          </div>
+          <div class="dash-chart-container">
+            <svg viewBox="0 0 200 80" class="dash-chart-svg">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <polyline class="dash-chart-line" points="0,60 10,55 20,45 30,35 40,25 50,20 60,30 70,50 80,40 90,25 100,15 110,20 120,35 130,45 140,30 150,20 160,25 170,40 180,35 190,45 200,50" stroke-width="1.5"/>
+              <polyline class="dash-chart-fill" points="0,60 10,55 20,45 30,35 40,25 50,20 60,30 70,50 80,40 90,25 100,15 110,20 120,35 130,45 140,30 150,20 160,25 170,40 180,35 190,45 200,50 200,80 0,80"/>
+            </svg>
+            <div class="dash-chart-labels">
+              <span>6a</span><span>9a</span><span>12p</span><span>3p</span><span>6p</span><span>9p</span>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-traffic-light"></i> Signal Status</h3>
+          </div>
+          <div class="dash-signals">
+            <div class="signal-item">
+              <span class="signal-name">Broadway & 5th</span>
+              <div class="signal-lights signal-animated">
+                <span class="sig-light red"></span>
+                <span class="sig-light yellow"></span>
+                <span class="sig-light green"></span>
+              </div>
+            </div>
+            <div class="signal-item">
+              <span class="signal-name">Park Ave & 42nd</span>
+              <div class="signal-lights signal-animated">
+                <span class="sig-light red"></span>
+                <span class="sig-light yellow"></span>
+                <span class="sig-light green"></span>
+              </div>
+            </div>
+            <div class="signal-item">
+              <span class="signal-name">Main St & Oak</span>
+              <div class="signal-lights signal-animated">
+                <span class="sig-light red"></span>
+                <span class="sig-light yellow"></span>
+                <span class="sig-light green"></span>
+              </div>
+            </div>
+            <div class="signal-item">
+              <span class="signal-name">Elm St & 1st Ave</span>
+              <div class="signal-lights signal-animated">
+                <span class="sig-light red"></span>
+                <span class="sig-light yellow"></span>
+                <span class="sig-light green"></span>
+              </div>
+            </div>
+            <div class="signal-item">
+              <span class="signal-name">Oak & 3rd</span>
+              <div class="signal-lights signal-animated">
+                <span class="sig-light red"></span>
+                <span class="sig-light yellow"></span>
+                <span class="sig-light green"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> Alerts</h3>
+            <span class="live-badge" style="color:#ef4444"><i class="fas fa-circle"></i> 3 ACTIVE</span>
+          </div>
+          <div class="dash-alerts">
+            <div class="alert-item alert-emergency">
+              <i class="fas fa-ambulance fa-bounce"></i>
+              <div class="alert-info">
+                <strong>Emergency Route</strong>
+                <p>Ambulance ETA 4 min — Main St corridor</p>
+              </div>
+            </div>
+            <div class="alert-item alert-warning">
+              <i class="fas fa-exclamation-circle"></i>
+              <div class="alert-info">
+                <strong>Congestion Alert</strong>
+                <p>I-95 Northbound, mile 12-15 — Heavy traffic</p>
+              </div>
+            </div>
+            <div class="alert-item alert-info">
+              <i class="fas fa-info-circle"></i>
+              <div class="alert-info">
+                <strong>System Update</strong>
+                <p>Signal firmware v2.4 deployed successfully</p>
+              </div>
+            </div>
+            <div class="alert-item alert-emergency">
+              <i class="fas fa-fire-extinguisher"></i>
+              <div class="alert-info">
+                <strong>Fire Engine Priority</strong>
+                <p>Route cleared — Station 4 to Downtown</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EMERGENCY VEHICLE PRIORITY ===== -->
+  <section class="emergency">
+    <div class="container">
+      <div class="emergency-wrapper">
+        <div class="emergency-content">
+          <span class="section-badge emergency-badge"><i class="fas fa-ambulance"></i> Emergency Priority</span>
+          <h2 class="section-title white">Clear the Path for <span class="gradient-text">Emergency Vehicles</span></h2>
+          <p class="section-desc white">Our AI system automatically creates green wave corridors for emergency vehicles, reducing response times by up to 50% and saving lives.</p>
+          <div class="emergency-stats">
+            <div class="em-stat">
+              <span class="em-stat-num">50%</span>
+              <span class="em-stat-label">Faster Response</span>
+            </div>
+            <div class="em-stat">
+              <span class="em-stat-num">10K+</span>
+              <span class="em-stat-label">Routes Optimized</span>
+            </div>
+            <div class="em-stat">
+              <span class="em-stat-num">98%</span>
+              <span class="em-stat-label">Success Rate</span>
+            </div>
+          </div>
+        </div>
+        <div class="emergency-visual">
+          <div class="em-visual-card">
+            <div class="em-route">
+              <div class="em-road"></div>
+              <div class="em-road"></div>
+              <div class="em-road"></div>
+              <div class="em-vehicle em-ambulance"><i class="fas fa-ambulance"></i></div>
+              <div class="em-vehicle em-car1"><i class="fas fa-car"></i></div>
+              <div class="em-vehicle em-car2"><i class="fas fa-car"></i></div>
+              <div class="em-vehicle em-car3"><i class="fas fa-car"></i></div>
+              <div class="em-green-wave">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAFFIC SIGNAL SYNCHRONIZATION ===== -->
+  <section class="signal-sync">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Signal Sync</span>
+        <h2 class="section-title">Adaptive <span class="gradient-text">Signal</span> Synchronization</h2>
+        <p class="section-desc">Intelligent traffic lights that communicate and coordinate to keep traffic moving efficiently.</p>
+      </div>
+      <div class="sync-visual">
+        <div class="sync-intersection">
+          <div class="sync-road sync-road-h">
+            <div class="sync-car sync-car-h" id="syncCarH"><i class="fas fa-car"></i></div>
+          </div>
+          <div class="sync-road sync-road-v">
+            <div class="sync-car sync-car-v" id="syncCarV"><i class="fas fa-car"></i></div>
+          </div>
+          <div class="sync-light sync-light-n">
+            <span class="sig-light red active"></span>
+            <span class="sig-light yellow"></span>
+            <span class="sig-light green"></span>
+          </div>
+          <div class="sync-light sync-light-e">
+            <span class="sig-light red"></span>
+            <span class="sig-light yellow"></span>
+            <span class="sig-light green active"></span>
+          </div>
+          <div class="sync-light sync-light-s">
+            <span class="sig-light red active"></span>
+            <span class="sig-light yellow"></span>
+            <span class="sig-light green"></span>
+          </div>
+          <div class="sync-light sync-light-w">
+            <span class="sig-light red"></span>
+            <span class="sig-light yellow"></span>
+            <span class="sig-light green active"></span>
+          </div>
+          <div class="sync-intersection-center"></div>
+        </div>
+      </div>
+      <div class="sync-features-grid">
+        <div class="sync-feature">
+          <i class="fas fa-microchip"></i>
+          <h4>AI Optimization</h4>
+          <p>Real-time signal timing adjustments based on traffic density.</p>
+        </div>
+        <div class="sync-feature">
+          <i class="fas fa-wave-square"></i>
+          <h4>Green Wave</h4>
+          <p>Coordinated corridors for continuous traffic flow.</p>
+        </div>
+        <div class="sync-feature">
+          <i class="fas fa-bolt"></i>
+          <h4>Adaptive Timing</h4>
+          <p>Dynamic cycle lengths that adapt to real-time conditions.</p>
+        </div>
+        <div class="sync-feature">
+          <i class="fas fa-cloud"></i>
+          <h4>Cloud Connected</h4>
+          <p>Centralized management with city-wide coordination.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI CAMERA MONITORING ===== -->
+  <section class="camera-monitoring">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">AI Camera Monitoring</span>
+        <h2 class="section-title">Computer Vision <span class="gradient-text">Surveillance</span></h2>
+        <p class="section-desc">Advanced AI-powered cameras that detect, classify, and track vehicles in real-time.</p>
+      </div>
+      <div class="camera-grid">
+        <div class="camera-feed">
+          <div class="camera-feed-header">
+            <span><i class="fas fa-video"></i> Cam — Intersection 42</span>
+            <span class="live-badge"><i class="fas fa-circle"></i> REC</span>
+          </div>
+          <div class="camera-feed-body">
+            <div class="cam-overlay">
+              <div class="cam-detection-box" style="top:30%;left:25%;width:15%;height:12%">
+                <span class="cam-label">Car 94%</span>
+              </div>
+              <div class="cam-detection-box" style="top:45%;left:55%;width:12%;height:10%">
+                <span class="cam-label">Truck 87%</span>
+              </div>
+              <div class="cam-detection-box" style="top:55%;left:15%;width:10%;height:8%">
+                <span class="cam-label">Moto 92%</span>
+              </div>
+              <div class="cam-detection-box" style="top:25%;left:60%;width:13%;height:11%">
+                <span class="cam-label">Bus 96%</span>
+              </div>
+              <div class="cam-scan-line"></div>
+            </div>
+            <div class="cam-stats">
+              <div class="cam-stat"><span>Vehicles: 23</span></div>
+              <div class="cam-stat"><span>Pedestrians: 5</span></div>
+              <div class="cam-stat"><span>Flow: 84%</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="camera-feed">
+          <div class="camera-feed-header">
+            <span><i class="fas fa-video"></i> Cam — Highway 101</span>
+            <span class="live-badge"><i class="fas fa-circle"></i> REC</span>
+          </div>
+          <div class="camera-feed-body">
+            <div class="cam-overlay">
+              <div class="cam-detection-box" style="top:35%;left:30%;width:18%;height:10%">
+                <span class="cam-label">Car 91%</span>
+              </div>
+              <div class="cam-detection-box" style="top:40%;left:60%;width:14%;height:9%">
+                <span class="cam-label">SUV 88%</span>
+              </div>
+              <div class="cam-detection-box" style="top:50%;left:20%;width:11%;height:8%">
+                <span class="cam-label">Truck 93%</span>
+              </div>
+              <div class="cam-scan-line"></div>
+            </div>
+            <div class="cam-stats">
+              <div class="cam-stat"><span>Speed: 65 mph</span></div>
+              <div class="cam-stat"><span>Volume: 1.2K/hr</span></div>
+              <div class="cam-stat"><span>Incidents: 0</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="camera-feed">
+          <div class="camera-feed-header">
+            <span><i class="fas fa-video"></i> Cam — Downtown Plaza</span>
+            <span class="live-badge"><i class="fas fa-circle"></i> REC</span>
+          </div>
+          <div class="camera-feed-body">
+            <div class="cam-overlay">
+              <div class="cam-detection-box" style="top:28%;left:35%;width:16%;height:14%">
+                <span class="cam-label">Person 95%</span>
+              </div>
+              <div class="cam-detection-box" style="top:50%;left:50%;width:13%;height:11%">
+                <span class="cam-label">Car 89%</span>
+              </div>
+              <div class="cam-scan-line"></div>
+            </div>
+            <div class="cam-stats">
+              <div class="cam-stat"><span>People: 12</span></div>
+              <div class="cam-stat"><span>Vehicles: 8</span></div>
+              <div class="cam-stat"><span>Zone: Active</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SMART PARKING ===== -->
+  <section class="smart-parking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Smart Parking</span>
+        <h2 class="section-title">AI-Powered <span class="gradient-text">Parking</span> Management</h2>
+        <p class="section-desc">Find, reserve, and pay for parking instantly with real-time availability tracking.</p>
+      </div>
+      <div class="parking-grid">
+        <div class="parking-lot">
+          <h3 class="parking-lot-title"><i class="fas fa-parking"></i> Downtown Garage</h3>
+          <div class="parking-spaces">
+            <div class="p-space available"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space available"></div>
+            <div class="p-space available"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space available"></div>
+            <div class="p-space available"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space available"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space available"></div>
+            <div class="p-space available"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space available"></div>
+            <div class="p-space available"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space occupied"></div>
+            <div class="p-space available"></div>
+            <div class="p-space available"></div>
+          </div>
+          <div class="parking-stats-row">
+            <span><i class="fas fa-check-circle" style="color:#22c55e"></i> Available: 12</span>
+            <span><i class="fas fa-times-circle" style="color:#ef4444"></i> Occupied: 8</span>
+          </div>
+        </div>
+        <div class="parking-info">
+          <div class="parking-info-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h4>Mobile Reservations</h4>
+            <p>Book your spot in advance through our app.</p>
+          </div>
+          <div class="parking-info-card">
+            <i class="fas fa-credit-card"></i>
+            <h4>Contactless Payment</h4>
+            <p>Pay automatically when you leave.</p>
+          </div>
+          <div class="parking-info-card">
+            <i class="fas fa-chart-pie"></i>
+            <h4>Predictive Analytics</h4>
+            <p>Forecast parking demand with AI.</p>
+          </div>
+          <div class="parking-info-card">
+            <i class="fas fa-bell"></i>
+            <h4>Smart Alerts</h4>
+            <p>Get notified when spots open up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CITY ANALYTICS ===== -->
+  <section class="analytics">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">City Analytics</span>
+        <h2 class="section-title">Data-Driven <span class="gradient-text">City Planning</span></h2>
+        <p class="section-desc">Comprehensive analytics and insights to help city planners make informed decisions.</p>
+      </div>
+      <div class="analytics-grid">
+        <div class="analytics-chart">
+          <h3><i class="fas fa-chart-bar"></i> Traffic Volume by Hour</h3>
+          <div class="bar-chart">
+            <div class="bar" style="height:30%"><span>12a</span><div class="bar-fill" style="height:30%"></div></div>
+            <div class="bar" style="height:20%"><span>2a</span><div class="bar-fill" style="height:20%"></div></div>
+            <div class="bar" style="height:25%"><span>4a</span><div class="bar-fill" style="height:25%"></div></div>
+            <div class="bar" style="height:50%"><span>6a</span><div class="bar-fill" style="height:50%"></div></div>
+            <div class="bar" style="height:85%"><span>8a</span><div class="bar-fill" style="height:85%"></div></div>
+            <div class="bar" style="height:95%"><span>10a</span><div class="bar-fill" style="height:95%"></div></div>
+            <div class="bar" style="height:80%"><span>12p</span><div class="bar-fill" style="height:80%"></div></div>
+            <div class="bar" style="height:75%"><span>2p</span><div class="bar-fill" style="height:75%"></div></div>
+            <div class="bar" style="height:90%"><span>4p</span><div class="bar-fill" style="height:90%"></div></div>
+            <div class="bar" style="height:100%"><span>6p</span><div class="bar-fill" style="height:100%"></div></div>
+            <div class="bar" style="height:65%"><span>8p</span><div class="bar-fill" style="height:65%"></div></div>
+            <div class="bar" style="height:35%"><span>10p</span><div class="bar-fill" style="height:35%"></div></div>
+          </div>
+        </div>
+        <div class="analytics-chart">
+          <h3><i class="fas fa-chart-donut"></i> Vehicle Type Distribution</h3>
+          <div class="donut-chart">
+            <svg viewBox="0 0 36 36" class="donut-svg">
+              <path class="donut-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="donut-segment segment-cars" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="65, 35" />
+              <path class="donut-segment segment-trucks" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="20, 80" stroke-dashoffset="-65" />
+              <path class="donut-segment segment-other" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="15, 85" stroke-dashoffset="-85" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-total">12.4K</span>
+              <span>Total Vehicles</span>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <span><span class="legend-dot" style="background:#4361ee"></span> Cars 65%</span>
+            <span><span class="legend-dot" style="background:#f72585"></span> Trucks 20%</span>
+            <span><span class="legend-dot" style="background:#4cc9f0"></span> Other 15%</span>
+          </div>
+        </div>
+        <div class="analytics-chart">
+          <h3><i class="fas fa-chart-area"></i> Congestion Index</h3>
+          <div class="line-chart">
+            <svg viewBox="0 0 300 100" class="line-svg">
+              <polyline class="line-path" points="0,80 20,75 40,60 60,45 80,30 100,25 120,35 140,50 160,40 180,20 200,15 220,25 240,45 260,35 280,50 300,55" />
+              <polyline class="line-fill" points="0,80 20,75 40,60 60,45 80,30 100,25 120,35 140,50 160,40 180,20 200,15 220,25 240,45 260,35 280,50 300,55 300,100 0,100" />
+            </svg>
+            <div class="line-x-labels">
+              <span>6a</span><span>9a</span><span>12p</span><span>3p</span><span>6p</span><span>9p</span>
+            </div>
+          </div>
+        </div>
+        <div class="analytics-chart">
+          <h3><i class="fas fa-thermometer-half"></i> Key Metrics</h3>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <span class="metric-value">4.2 <small>min</small></span>
+              <span class="metric-label">Avg Commute</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">12.4K</span>
+              <span class="metric-label">Daily Vehicles</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">94%</span>
+              <span class="metric-label">On-Time Transit</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">3.2</span>
+              <span class="metric-label">CO2 Reduction (tons)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAFFIC DENSITY CHART ===== -->
+  <section class="density-chart-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Traffic Density</span>
+        <h2 class="section-title">Real-Time <span class="gradient-text">Density</span> Heatmap</h2>
+        <p class="section-desc">Monitor traffic density across the city with our real-time heatmap visualization.</p>
+      </div>
+      <div class="heatmap-container">
+        <div class="heatmap">
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.1)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.15)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.8)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.9)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.3)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.2)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.1)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.4)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.7)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.9)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.5)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.3)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.6)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.5)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.8)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.95)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.4)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.7)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.9)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.6)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.5)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.3)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.8)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.6)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.2)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.1)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.5)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.7)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.9)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.8)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.4)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.3)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.6)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.8)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.7)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.95)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.1)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.2)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.4)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.7)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.9)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.5)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.6)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.5)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.8)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.3)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.2)"></div>
+          <div class="heatmap-cell" style="background:rgba(67,97,238,0.7)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.6)"></div>
+          <div class="heatmap-cell" style="background:rgba(247,37,133,0.9)"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span class="hm-legend-item"><span class="hm-dot" style="background:rgba(67,97,238,0.2)"></span> Low</span>
+          <span class="hm-legend-item"><span class="hm-dot" style="background:rgba(67,97,238,0.6)"></span> Moderate</span>
+          <span class="hm-legend-item"><span class="hm-dot" style="background:rgba(247,37,133,0.6)"></span> High</span>
+          <span class="hm-legend-item"><span class="hm-dot" style="background:rgba(247,37,133,0.95)"></span> Critical</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Testimonials</span>
+        <h2 class="section-title">What Our <span class="gradient-text">Clients</span> Say</h2>
+        <p class="section-desc">Trusted by transportation authorities and city planners worldwide.</p>
+      </div>
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="testimonial-text">"TrafficAI has transformed our city's traffic management. Congestion is down 40% and our residents are spending less time stuck in traffic."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=1" alt="Sarah Johnson" class="testimonial-avatar">
+              <div>
+                <h4>Sarah Johnson</h4>
+                <span>Transportation Director, City of Austin</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="testimonial-text">"The emergency vehicle priority system is a game-changer. Our response times have improved by 50%, saving critical minutes in emergencies."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=3" alt="Michael Chen" class="testimonial-avatar">
+              <div>
+                <h4>Michael Chen</h4>
+                <span>Fire Chief, San Francisco</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="testimonial-text">"The AI camera monitoring system paid for itself in the first month. We've reduced accident response time and improved traffic flow significantly."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=5" alt="Emily Rodriguez" class="testimonial-avatar">
+              <div>
+                <h4>Emily Rodriguez</h4>
+                <span>Urban Planner, Chicago DOT</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <p class="testimonial-text">"Smart parking integration with our city app has been incredibly popular. Residents love being able to find and pay for parking seamlessly."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/60?img=7" alt="David Kim" class="testimonial-avatar">
+              <div>
+                <h4>David Kim</h4>
+                <span>City Manager, Seattle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-controls">
+          <button class="tm-btn" id="tmPrev"><i class="fas fa-chevron-left"></i></button>
+          <div class="tm-dots" id="tmDots">
+            <span class="tm-dot active"></span>
+            <span class="tm-dot"></span>
+            <span class="tm-dot"></span>
+            <span class="tm-dot"></span>
+          </div>
+          <button class="tm-btn" id="tmNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">FAQ</span>
+        <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+        <p class="section-desc">Everything you need to know about TrafficAI and how it works.</p>
+      </div>
+      <div class="faq-grid reveal">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-text">What is TrafficAI and how does it work?</span>
+            <span class="faq-icon">
+              <i class="fas fa-chevron-down"></i>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>TrafficAI is an intelligent traffic management platform that uses artificial intelligence and machine learning to optimize traffic flow in real-time. It integrates with existing traffic infrastructure — cameras, sensors, and signals — to analyze traffic patterns and automatically adjust signal timing, detect incidents, and prioritize emergency vehicles.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-text">How much does TrafficAI cost?</span>
+            <span class="faq-icon">
+              <i class="fas fa-chevron-down"></i>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>TrafficAI offers three flexible pricing plans. The Essential plan starts at $2,499/month for up to 25 intersections, the Professional plan at $4,999/month for up to 100 intersections, and the Enterprise plan at $9,999/month for unlimited intersections with full AI suite access. Annual plans save 20%.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-text">What kind of hardware do I need?</span>
+            <span class="faq-icon">
+              <i class="fas fa-chevron-down"></i>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>TrafficAI works with your existing infrastructure. Compatible hardware includes standard traffic cameras, inductive loop sensors, radar detectors, and most modern traffic signal controllers. Our team handles the full integration and can recommend upgrades if needed.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-text">Can TrafficAI integrate with existing systems?</span>
+            <span class="faq-icon">
+              <i class="fas fa-chevron-down"></i>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes. TrafficAI supports open APIs and standard protocols including MQTT, HTTP/2, and WebSockets for real-time data exchange. It integrates with SCADA systems, city management platforms, emergency dispatch systems, and third-party analytics tools.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-text">Is my data secure with TrafficAI?</span>
+            <span class="faq-icon">
+              <i class="fas fa-chevron-down"></i>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Absolutely. TrafficAI is SOC 2 Type II certified and GDPR compliant. All data is encrypted at rest (AES-256) and in transit (TLS 1.3). We deploy on dedicated private cloud infrastructure per city, and never share or sell your data. Role-based access control and full audit logging are included.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span class="faq-q-text">How long does implementation take?</span>
+            <span class="faq-icon">
+              <i class="fas fa-chevron-down"></i>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Implementation timelines vary by city size and existing infrastructure. A typical small city deployment takes 2–4 weeks, while large metropolitan deployments may take 8–12 weeks. Our onboarding team works closely with your IT department to ensure a smooth, phased rollout with zero downtime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== DOWNLOAD APP ===== -->
+  <section class="download-app">
+    <div class="container">
+      <div class="download-wrapper">
+        <div class="download-content">
+          <span class="section-badge">Mobile App</span>
+          <h2 class="section-title white">Take Control <span class="gradient-text">On the Go</span></h2>
+          <p class="section-desc white">Monitor traffic, receive alerts, and manage your city's traffic infrastructure from anywhere with our mobile app.</p>
+          <div class="download-buttons">
+            <a href="404.html" class="download-btn">
+              <i class="fab fa-apple"></i>
+              <div class="download-btn-text">
+                <small>Download on the</small>
+                <span>App Store</span>
+              </div>
+            </a>
+            <a href="404.html" class="download-btn">
+              <i class="fab fa-google-play"></i>
+              <div class="download-btn-text">
+                <small>Get it on</small>
+                <span>Google Play</span>
+              </div>
+            </a>
+          </div>
+          <div class="download-features">
+            <span><i class="fas fa-check-circle"></i> Real-time alerts</span>
+            <span><i class="fas fa-check-circle"></i> Remote monitoring</span>
+            <span><i class="fas fa-check-circle"></i> Push notifications</span>
+          </div>
+        </div>
+        <div class="download-mockup">
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-status-bar">
+                <span>9:41</span>
+                <span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
+              </div>
+              <div class="phone-app">
+                <div class="phone-app-header">
+                  <i class="fas fa-traffic-light"></i>
+                  <span>TrafficAI</span>
+                </div>
+                <div class="phone-stat">Downtown: <strong>Moderate</strong></div>
+                <div class="phone-stat">Highway 101: <strong>Heavy</strong></div>
+                <div class="phone-stat">Parking: <strong>72% Full</strong></div>
+                <div class="phone-alert">
+                  <i class="fas fa-exclamation-circle"></i>
+                  Accident on I-95
+                </div>
+                <div class="phone-mini-chart">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <div class="footer-grid-bg"></div>
+      <div class="footer-road-lines">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="footer-float-icons">
+        <i class="fas fa-traffic-light"></i>
+        <i class="fas fa-car"></i>
+        <i class="fas fa-robot"></i>
+        <i class="fas fa-satellite-dish"></i>
+        <i class="fas fa-map-marked-alt"></i>
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="footer-newsletter">
+        <div class="newsletter-content">
+          <h3>Stay Ahead of the Curve</h3>
+          <p>Get the latest smart city insights and product updates delivered to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-wrap">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/logo.webp" alt="TrafficAI">
+          </div>
+          <p>Smart traffic management powered by artificial intelligence. Making cities safer, cleaner, and more efficient.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <a href="404.html" style="color:inherit;text-decoration:none"><h4>Product</h4></a>
+          <ul>
+            <li><a href="404.html">Features</a></li>
+            <li><a href="404.html">Pricing</a></li>
+            <li><a href="404.html">Dashboard</a></li>
+            <li><a href="404.html">Integrations</a></li>
+            <li><a href="404.html">API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html">Home</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Documentation</a></li>
+            <li><a href="404.html">FAQ</a></li>
+            <li><a href="404.html">Status</a></li>
+            <li><a href="404.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="404.html">Terms of Service</a></li>
+            <li><a href="404.html">Cookie Policy</a></li>
+            <li><a href="404.html">GDPR</a></li>
+            <li><a href="404.html">SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TrafficAI. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4361ee" />
+        <stop offset="100%" stop-color="#f72585" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/slider.js"></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficAI — Premium Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- === CUSTOM CURSOR === -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ripple" id="cursorRipple"></div>
+
+  <!-- === DASHBOARD LAYOUT === -->
+  <div class="dash-admin">
+
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sidebar-logo">
+        <a href="index.html"><img src="images/logo.webp" alt="TrafficAI"></a>
+      </div>
+      <nav class="dash-sidebar-nav">
+        <div class="dash-nav-section">Main</div>
+        <a href="#" class="dash-nav-item active"><i class="fas fa-chart-pie"></i> Overview</a>
+        <a href="#" class="dash-nav-item"><i class="fas fa-map-marked-alt"></i> Traffic Map</a>
+        <a href="#" class="dash-nav-item"><i class="fas fa-video"></i> Cameras</a>
+        <a href="#" class="dash-nav-item"><i class="fas fa-traffic-light"></i> Signals</a>
+
+        <div class="dash-nav-section">Analytics</div>
+        <a href="#" class="dash-nav-item"><i class="fas fa-chart-bar"></i> Reports</a>
+        <a href="#" class="dash-nav-item"><i class="fas fa-thermometer-half"></i> Density <span class="dash-nav-badge">Live</span></a>
+        <a href="#" class="dash-nav-item"><i class="fas fa-road"></i> Road Status</a>
+
+        <div class="dash-nav-section">Alerts</div>
+        <a href="#" class="dash-nav-item"><i class="fas fa-exclamation-triangle"></i> Incidents <span class="dash-nav-badge">3</span></a>
+        <a href="#" class="dash-nav-item"><i class="fas fa-ambulance"></i> Emergency <span class="dash-nav-badge red">1</span></a>
+        <a href="#" class="dash-nav-item"><i class="fas fa-robot"></i> AI Insights</a>
+
+        <div class="dash-nav-section">Settings</div>
+        <a href="#" class="dash-nav-item"><i class="fas fa-cog"></i> Settings</a>
+        <a href="index.html" class="dash-nav-item"><i class="fas fa-arrow-left"></i> Back to Site</a>
+      </nav>
+    </aside>
+    <div class="dash-sidebar-overlay" id="dashOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-main">
+
+      <!-- TOP BAR -->
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button class="dash-hamburger" id="dashHamburger"><i class="fas fa-bars"></i></button>
+          <h2>Dashboard Overview</h2>
+          <span class="dash-live-indicator"><i class="fas fa-circle"></i> Live</span>
+        </div>
+        <div class="dash-topbar-right">
+          <button class="dash-top-btn"><i class="far fa-bell"></i><span class="dot"></span></button>
+          <button class="dash-top-btn"><i class="far fa-envelope"></i></button>
+          <button class="dash-top-btn"><i class="far fa-moon"></i></button>
+          <div class="dash-top-avatar">JD</div>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <div class="dash-content">
+
+        <!-- STATS ROW -->
+        <div class="dash-stats-row">
+          <div class="dash-stat-widget">
+            <div class="stat-icon blue"><i class="fas fa-car"></i></div>
+            <div class="stat-label">Vehicles Today</div>
+            <div class="stat-value"><span class="count-up" data-target="12470">0</span></div>
+            <span class="stat-change up"><i class="fas fa-arrow-up"></i> 8.2%</span>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 20"><polyline fill="none" stroke="var(--primary)" stroke-width="1" points="0,18 10,14 20,16 30,8 40,10 50,4 60,6 70,2 80,8 90,4 100,2" opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="dash-stat-widget">
+            <div class="stat-icon green"><i class="fas fa-gauge-high"></i></div>
+            <div class="stat-label">Avg. Speed</div>
+            <div class="stat-value"><span class="count-up" data-target="47">0</span> <small style="font-size:0.7rem;color:var(--text-muted);font-weight:400">mph</small></div>
+            <span class="stat-change down"><i class="fas fa-arrow-down"></i> 2.1%</span>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 20"><polyline fill="none" stroke="#22c55e" stroke-width="1" points="0,10 10,8 20,12 30,6 40,4 50,8 60,10 70,6 80,14 90,10 100,8" opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="dash-stat-widget">
+            <div class="stat-icon red"><i class="fas fa-clock"></i></div>
+            <div class="stat-label">Avg. Commute</div>
+            <div class="stat-value"><span class="count-up" data-target="28">0</span> <small style="font-size:0.7rem;color:var(--text-muted);font-weight:400">min</small></div>
+            <span class="stat-change up"><i class="fas fa-arrow-up"></i> 5.4%</span>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 20"><polyline fill="none" stroke="#ef4444" stroke-width="1" points="0,16 10,14 20,10 30,12 40,8 50,6 60,4 70,8 80,10 90,6 100,4" opacity="0.5"/></svg>
+            </div>
+          </div>
+          <div class="dash-stat-widget">
+            <div class="stat-icon yellow"><i class="fas fa-triangle-exclamation"></i></div>
+            <div class="stat-label">Incidents</div>
+            <div class="stat-value"><span class="count-up" data-target="12">0</span></div>
+            <span class="stat-change down"><i class="fas fa-arrow-down"></i> 3.7%</span>
+            <div class="stat-sparkline">
+              <svg viewBox="0 0 100 20"><polyline fill="none" stroke="#eab308" stroke-width="1" points="0,14 10,16 20,12 30,8 40,10 50,6 60,4 70,8 80,12 90,6 100,4" opacity="0.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 1: Density + Congestion + Speed -->
+        <div class="dash-grid dash-grid-3">
+
+          <!-- Traffic Density Heatmap -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-fire"></i> Traffic Density</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> Real-time</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="density-grid" id="densityGrid"></div>
+              <div class="density-legend">
+                <span class="density-legend-item"><span class="density-legend-dot" style="background:rgba(67,97,238,0.15)"></span> Low</span>
+                <span class="density-legend-item"><span class="density-legend-dot" style="background:rgba(67,97,238,0.5)"></span> Moderate</span>
+                <span class="density-legend-item"><span class="density-legend-dot" style="background:rgba(247,37,133,0.5)"></span> High</span>
+                <span class="density-legend-item"><span class="density-legend-dot" style="background:rgba(247,37,133,0.9)"></span> Critical</span>
+              </div>
+              <div class="density-stats">
+                <span><strong id="densityAvg">0</strong> avg density</span>
+                <span><strong id="densityPeak">0</strong> peak zones</span>
+                <span><strong id="densityUpdated">0</strong>s ago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Congestion -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-chart-simple"></i> Congestion</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> Live</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="congestion-gauge">
+                <div class="congestion-ring">
+                  <svg viewBox="0 0 140 140">
+                    <circle cx="70" cy="70" r="58" class="congestion-ring-bg"/>
+                    <circle cx="70" cy="70" r="58" class="congestion-ring-fill" id="congestionRing" stroke="#eab308" stroke-dasharray="364.4" stroke-dashoffset="364.4"/>
+                  </svg>
+                  <div class="congestion-center">
+                    <span class="congestion-pct" id="congestionPct">0%</span>
+                    <span class="congestion-label">Congested</span>
+                  </div>
+                </div>
+                <span class="congestion-status moderate" id="congestionStatus">Moderate</span>
+              </div>
+              <div class="congestion-breakdown">
+                <div class="congestion-item">
+                  <span class="ci-value" style="color:#22c55e">42%</span>
+                  <span class="ci-label">Free Flow</span>
+                </div>
+                <div class="congestion-item">
+                  <span class="ci-value" style="color:#eab308">35%</span>
+                  <span class="ci-label">Moderate</span>
+                </div>
+                <div class="congestion-item">
+                  <span class="ci-value" style="color:#ef4444">23%</span>
+                  <span class="ci-label">Heavy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Average Speed -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-gauge-high"></i> Average Speed</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> Live</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="speed-display">
+                <div class="speed-gauge-mini">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" class="speed-gauge-bg"/>
+                    <circle cx="50" cy="50" r="40" class="speed-gauge-fill" id="speedGauge" stroke="var(--primary)" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                  </svg>
+                  <div class="speed-center">
+                    <span class="sp-val" id="speedVal">0</span>
+                    <span class="sp-unit">mph</span>
+                  </div>
+                </div>
+                <div class="speed-info">
+                  <div class="speed-info-item"><span>Current</span> <strong id="speedCurrent">0</strong></div>
+                  <div class="speed-info-item"><span>Max</span> <strong id="speedMax">0</strong></div>
+                  <div class="speed-info-item"><span>Min</span> <strong id="speedMin">0</strong></div>
+                  <div class="speed-info-item"><span>Trend</span> <strong style="color:#ef4444" id="speedTrend">Decreasing</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Cameras + Road Status + Weather -->
+        <div class="dash-grid dash-grid-3">
+
+          <!-- Live Cameras -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-video"></i> Live Cameras</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> 4 Streams</span>
+            </div>
+            <div class="dash-widget-body compact">
+              <div class="cams-grid">
+                <div class="cam-feed">
+                  <div class="cam-placeholder"><i class="fas fa-video"></i><span>Intersection 42</span></div>
+                  <div class="cam-label"><i class="fas fa-circle"></i> Cam 01</div>
+                  <div class="cam-scan"></div>
+                  <div class="cam-detection-box" style="top:35%;left:25%;width:20%;height:15%"><span>Car 94%</span></div>
+                </div>
+                <div class="cam-feed">
+                  <div class="cam-placeholder"><i class="fas fa-video"></i><span>Highway 101</span></div>
+                  <div class="cam-label"><i class="fas fa-circle"></i> Cam 02</div>
+                  <div class="cam-scan"></div>
+                  <div class="cam-detection-box" style="top:40%;left:55%;width:16%;height:12%"><span>Truck 87%</span></div>
+                </div>
+                <div class="cam-feed">
+                  <div class="cam-placeholder"><i class="fas fa-video"></i><span>Downtown Plaza</span></div>
+                  <div class="cam-label"><i class="fas fa-circle"></i> Cam 03</div>
+                  <div class="cam-scan"></div>
+                  <div class="cam-detection-box" style="top:28%;left:35%;width:18%;height:16%"><span>Person 95%</span></div>
+                </div>
+                <div class="cam-feed">
+                  <div class="cam-placeholder"><i class="fas fa-video"></i><span>Broadway & 5th</span></div>
+                  <div class="cam-label"><i class="fas fa-circle"></i> Cam 04</div>
+                  <div class="cam-scan"></div>
+                  <div class="cam-detection-box" style="top:50%;left:20%;width:14%;height:10%"><span>Bus 91%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Road Status -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-road"></i> Road Status</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> Live</span>
+            </div>
+            <div class="dash-widget-body compact" id="roadList">
+              <div class="road-list"></div>
+            </div>
+          </div>
+
+          <!-- Weather -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-cloud-sun"></i> Weather</h3>
+              <span class="live-badge">Updated 2m ago</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="weather-widget">
+                <div class="weather-main">
+                  <i class="fas fa-cloud-sun weather-icon"></i>
+                  <span class="weather-temp">72<small>&deg;F</small></span>
+                </div>
+                <div class="weather-desc">Partly Cloudy</div>
+                <div class="weather-details">
+                  <div class="weather-detail">
+                    <span class="wd-label">Humidity</span>
+                    <span class="wd-value">58%</span>
+                  </div>
+                  <div class="weather-detail">
+                    <span class="wd-label">Wind</span>
+                    <span class="wd-value">12 mph</span>
+                  </div>
+                  <div class="weather-detail">
+                    <span class="wd-label">Visibility</span>
+                    <span class="wd-value">10 mi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Vehicle Count + Emergency Alerts + Accident Detection -->
+        <div class="dash-grid dash-grid-3">
+
+          <!-- Vehicle Count -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-cars"></i> Vehicle Count</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> Today</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="vehicle-count-display">
+                <div class="vc-card">
+                  <i class="fas fa-car" style="color:var(--primary)"></i>
+                  <span class="vc-value" id="vcCars">0</span>
+                  <span class="vc-label">Cars</span>
+                </div>
+                <div class="vc-card">
+                  <i class="fas fa-truck" style="color:var(--secondary)"></i>
+                  <span class="vc-value" id="vcTrucks">0</span>
+                  <span class="vc-label">Trucks</span>
+                </div>
+                <div class="vc-card">
+                  <i class="fas fa-motorcycle" style="color:var(--accent)"></i>
+                  <span class="vc-value" id="vcMoto">0</span>
+                  <span class="vc-label">Motorcycles</span>
+                </div>
+                <div class="vc-card">
+                  <i class="fas fa-bus" style="color:#eab308"></i>
+                  <span class="vc-value" id="vcBus">0</span>
+                  <span class="vc-label">Buses</span>
+                </div>
+                <div class="vc-total">
+                  <span class="vc-value" id="vcTotal">0</span>
+                  <span class="vc-label">Total Vehicles Today</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Emergency Alerts -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-exclamation-triangle" style="color:#ef4444"></i> Emergency Alerts</h3>
+              <span class="live-badge" style="color:#ef4444"><i class="fas fa-circle"></i> 3 Active</span>
+            </div>
+            <div class="dash-widget-body compact">
+              <div class="alerts-list">
+                <div class="alert-entry critical">
+                  <i class="fas fa-ambulance fa-bounce"></i>
+                  <div class="alert-body">
+                    <span class="alert-title">Emergency Vehicle Approaching</span>
+                    <span class="alert-desc">Ambulance en route — Main St corridor, ETA 3 min</span>
+                  </div>
+                  <span class="alert-time">Now</span>
+                </div>
+                <div class="alert-entry critical">
+                  <i class="fas fa-fire-extinguisher"></i>
+                  <div class="alert-body">
+                    <span class="alert-title">Fire Engine Priority</span>
+                    <span class="alert-desc">Route cleared — Station 4 to Downtown, ETA 6 min</span>
+                  </div>
+                  <span class="alert-time">2m ago</span>
+                </div>
+                <div class="alert-entry warning">
+                  <i class="fas fa-exclamation-circle"></i>
+                  <div class="alert-body">
+                    <span class="alert-title">Congestion Alert</span>
+                    <span class="alert-desc">I-95 Northbound, mile 12-15 — Heavy traffic reported</span>
+                  </div>
+                  <span class="alert-time">5m ago</span>
+                </div>
+                <div class="alert-entry info">
+                  <i class="fas fa-info-circle"></i>
+                  <div class="alert-body">
+                    <span class="alert-title">System Update</span>
+                    <span class="alert-desc">Signal firmware v2.4 deployed successfully</span>
+                  </div>
+                  <span class="alert-time">12m ago</span>
+                </div>
+                <div class="alert-entry warning">
+                  <i class="fas fa-road"></i>
+                  <div class="alert-body">
+                    <span class="alert-title">Road Work</span>
+                    <span class="alert-desc">Oak St between 3rd-5th — Lane closed until 6 PM</span>
+                  </div>
+                  <span class="alert-time">18m ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accident Detection -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-car-burst" style="color:#ef4444"></i> Accident Detection</h3>
+              <span class="live-badge" style="color:#ef4444"><i class="fas fa-circle"></i> AI Active</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="accident-detection">
+                <div class="accident-map-mini">
+                  <div class="map-grid-overlay"></div>
+                  <i class="fas fa-location-dot"></i>
+                  <div class="pulse-rings"></div>
+                  <div class="pulse-rings"></div>
+                  <div class="pulse-rings"></div>
+                </div>
+                <div class="accident-info">
+                  <div class="accident-stat">
+                    <span class="ac-label">Detected</span>
+                    <span class="ac-value" style="color:#ef4444" id="accDetected">3</span>
+                  </div>
+                  <div class="accident-stat">
+                    <span class="ac-label">Response</span>
+                    <span class="ac-value" style="color:#22c55e" id="accResponse">2.4 min</span>
+                  </div>
+                  <div class="accident-stat">
+                    <span class="ac-label">Accuracy</span>
+                    <span class="ac-value" style="color:var(--primary)" id="accAccuracy">98.2%</span>
+                  </div>
+                  <div class="accident-stat">
+                    <span class="ac-label">Last Alert</span>
+                    <span class="ac-value" style="font-size:0.8rem" id="accLast">2 min ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 4: Animated Charts + AI Recommendations + Progress Rings -->
+        <div class="dash-grid dash-grid-2-1">
+
+          <!-- Animated Traffic Chart -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-chart-line"></i> Traffic Volume (24h)</h3>
+              <div>
+                <span class="live-badge"><i class="fas fa-circle"></i> Today</span>
+              </div>
+            </div>
+            <div class="dash-widget-body">
+              <div class="chart-container">
+                <svg viewBox="0 0 500 180" class="chart-svg" id="trafficChart">
+                  <defs>
+                    <linearGradient id="chartGrad1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.3"/>
+                      <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="chartGrad2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--secondary)" stop-opacity="0.25"/>
+                      <stop offset="100%" stop-color="var(--secondary)" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <polyline class="chart-line" id="chartLine1" fill="none" stroke="var(--primary)" stroke-width="2" points="" />
+                  <polyline class="chart-fill" id="chartFill1" fill="url(#chartGrad1)" points="" />
+                  <polyline class="chart-line" id="chartLine2" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0" points="" />
+                </svg>
+                <div class="chart-legend">
+                  <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--primary)"></span> This Week</span>
+                  <span class="chart-legend-item"><span class="chart-legend-dot" style="background:var(--secondary)"></span> Last Week</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Recommendations -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-robot" style="color:var(--accent)"></i> AI Recommendations</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> Smart</span>
+            </div>
+            <div class="dash-widget-body compact">
+              <div class="ai-recs">
+                <div class="ai-rec">
+                  <i class="fas fa-traffic-light"></i>
+                  <div class="ai-rec-text">
+                    <span class="rec-title">Adjust Signal Timing</span>
+                    <span class="rec-desc">Extend green light duration on Broadway by 8s to reduce queue buildup during peak hours.</span>
+                    <span class="rec-impact high">High Impact</span>
+                  </div>
+                </div>
+                <div class="ai-rec">
+                  <i class="fas fa-route"></i>
+                  <div class="ai-rec-text">
+                    <span class="rec-title">Redirect Traffic</span>
+                    <span class="rec-desc">Suggest alternate routing via Oak St to alleviate congestion on I-95 Northbound.</span>
+                    <span class="rec-impact high">High Impact</span>
+                  </div>
+                </div>
+                <div class="ai-rec">
+                  <i class="fas fa-parking"></i>
+                  <div class="ai-rec-text">
+                    <span class="rec-title">Parking Guidance</span>
+                    <span class="rec-desc">Activate smart parking signs for Downtown Garage — 12 spots available.</span>
+                    <span class="rec-impact medium">Medium Impact</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 5: Bar Chart + Progress Rings -->
+        <div class="dash-grid dash-grid-2">
+
+          <!-- Bar Chart -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-chart-bar"></i> Hourly Volume</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> Today</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="bar-chart-container" id="barChart">
+                <div class="bar-item"><div class="bar-fill-dash primary" style="height:0"></div><span class="bar-label">12a</span></div>
+                <div class="bar-item"><div class="bar-fill-dash primary" style="height:0"></div><span class="bar-label">2a</span></div>
+                <div class="bar-item"><div class="bar-fill-dash primary" style="height:0"></div><span class="bar-label">4a</span></div>
+                <div class="bar-item"><div class="bar-fill-dash primary" style="height:0"></div><span class="bar-label">6a</span></div>
+                <div class="bar-item"><div class="bar-fill-dash primary" style="height:0"></div><span class="bar-label">8a</span></div>
+                <div class="bar-item"><div class="bar-fill-dash primary" style="height:0"></div><span class="bar-label">10a</span></div>
+                <div class="bar-item"><div class="bar-fill-dash secondary" style="height:0"></div><span class="bar-label">12p</span></div>
+                <div class="bar-item"><div class="bar-fill-dash secondary" style="height:0"></div><span class="bar-label">2p</span></div>
+                <div class="bar-item"><div class="bar-fill-dash secondary" style="height:0"></div><span class="bar-label">4p</span></div>
+                <div class="bar-item"><div class="bar-fill-dash red" style="height:0"></div><span class="bar-label">6p</span></div>
+                <div class="bar-item"><div class="bar-fill-dash secondary" style="height:0"></div><span class="bar-label">8p</span></div>
+                <div class="bar-item"><div class="bar-fill-dash primary" style="height:0"></div><span class="bar-label">10p</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Rings -->
+          <div class="dash-widget">
+            <div class="dash-widget-header">
+              <h3><i class="fas fa-circle-notch"></i> System Health</h3>
+              <span class="live-badge"><i class="fas fa-circle"></i> All Systems</span>
+            </div>
+            <div class="dash-widget-body">
+              <div class="progress-ring-container">
+                <div class="progress-ring-item">
+                  <div class="ring-wrap">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" class="progress-ring-bg"/>
+                      <circle cx="40" cy="40" r="32" class="progress-ring-fill" data-progress="95" stroke="var(--primary)" stroke-dasharray="201" stroke-dashoffset="201"/>
+                    </svg>
+                    <span class="progress-ring-center" id="ringUptime">0%</span>
+                  </div>
+                  <span class="progress-ring-label">Uptime</span>
+                </div>
+                <div class="progress-ring-item">
+                  <div class="ring-wrap">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" class="progress-ring-bg"/>
+                      <circle cx="40" cy="40" r="32" class="progress-ring-fill" data-progress="87" stroke="#22c55e" stroke-dasharray="201" stroke-dashoffset="201"/>
+                    </svg>
+                    <span class="progress-ring-center" id="ringSignals">0%</span>
+                  </div>
+                  <span class="progress-ring-label">Signals Online</span>
+                </div>
+                <div class="progress-ring-item">
+                  <div class="ring-wrap">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" class="progress-ring-bg"/>
+                      <circle cx="40" cy="40" r="32" class="progress-ring-fill" data-progress="72" stroke="#eab308" stroke-dasharray="201" stroke-dashoffset="201"/>
+                    </svg>
+                    <span class="progress-ring-center" id="ringCameras">0%</span>
+                  </div>
+                  <span class="progress-ring-label">Cameras Online</span>
+                </div>
+                <div class="progress-ring-item">
+                  <div class="ring-wrap">
+                    <svg viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" class="progress-ring-bg"/>
+                      <circle cx="40" cy="40" r="32" class="progress-ring-fill" data-progress="91" stroke="var(--secondary)" stroke-dasharray="201" stroke-dashoffset="201"/>
+                    </svg>
+                    <span class="progress-ring-center" id="ringAI">0%</span>
+                  </div>
+                  <span class="progress-ring-label">AI Accuracy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4361ee" />
+        <stop offset="100%" stop-color="#f72585" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

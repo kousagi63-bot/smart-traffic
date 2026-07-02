@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficAI — Blog</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+
+
+  <!-- Custom cursor elements -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ripple" id="cursorRipple"></div>
+
+  <!-- ===== STICKY GLASS NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.webp" alt="TrafficAI">
+      </a>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="blog.html" class="nav-link active">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="login.html" class="nav-btn">Sign In</a>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== BLOG HERO ===== -->
+  <section class="blog-hero">
+    <div class="blog-hero-bg">
+      <div class="blog-video-wrapper">
+        <video class="blog-video" autoplay muted loop playsinline>
+          <source src="blog.mp4" type="video/mp4">
+        </video>
+        <div class="blog-video-overlay"></div>
+      </div>
+      <div class="blog-hero-gradient"></div>
+      <div class="blog-hero-particles" id="heroParticles"></div>
+    </div>
+    <div class="container blog-hero-content">
+      <span class="section-badge">Our Blog</span>
+      <h1 class="blog-hero-title">Latest <span class="gradient-text">Insights</span> & Articles</h1>
+      <p class="blog-hero-desc">Stay updated with the latest trends in traffic management, smart city technology, and AI-powered urban mobility solutions.</p>
+    </div>
+  </section>
+
+  <!-- ===== SEARCH & FILTER ===== -->
+  <section class="blog-search-section">
+    <div class="container">
+      <div class="blog-search-wrapper">
+        <div class="blog-search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search articles..." id="blogSearch">
+        </div>
+        <button class="blog-search-btn"><i class="fas fa-search"></i> Search</button>
+      </div>
+      <div class="blog-categories-filter">
+        <span class="blog-cat-filter active">All</span>
+        <span class="blog-cat-filter">AI & Machine Learning</span>
+        <span class="blog-cat-filter">Smart City</span>
+        <span class="blog-cat-filter">Emergency Response</span>
+        <span class="blog-cat-filter">Parking</span>
+        <span class="blog-cat-filter">Analytics</span>
+        <span class="blog-cat-filter">Sustainability</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG MAIN CONTENT ===== -->
+  <section class="blog-main">
+    <div class="container">
+      <div class="blog-layout">
+        <!-- Blog Posts -->
+        <div>
+          <div class="blog-posts-grid">
+            <!-- Featured / Large Post -->
+            <article class="blog-card blog-card-large">
+              <div class="blog-image" style="background-image:url('images/img6.webp')">
+                <div class="blog-category">AI & Machine Learning</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 28, 2026</span>
+                  <span><i class="far fa-clock"></i> 7 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="images/pic2.webp" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">Dr. Elena Vasquez</span>
+                </div>
+                <h3>The Future of Urban Traffic: How Deep Learning Is Reshaping City Mobility</h3>
+                <p>Deep learning algorithms are revolutionizing traffic management by predicting congestion patterns with unprecedented accuracy, enabling cities to proactively manage flow and reduce delays.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-image" style="background-image:url('images/img1.webp')">
+                <div class="blog-category">Smart City</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 25, 2026</span>
+                  <span><i class="far fa-clock"></i> 4 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="images/pic1.webp" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">Marcus Tanaka</span>
+                </div>
+                <h3>5 Smart Parking Solutions That Are Reducing Urban Congestion</h3>
+                <p>Smart parking systems use real-time data and predictive analytics to help drivers find spots faster, reducing circling traffic by up to 30%.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-image" style="background-image:url('images/img2.webp')">
+                <div class="blog-category">Emergency Response</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 22, 2026</span>
+                  <span><i class="far fa-clock"></i> 6 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="images/pic3.webp" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">Sarah Okafor</span>
+                </div>
+                <h3>Emergency Vehicle Preemption: How AI Is Saving Critical Minutes</h3>
+                <p>AI-powered traffic signal preemption creates green wave corridors for emergency vehicles, reducing response times by up to 50%.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-image" style="background-image:url('images/img3.webp')">
+                <div class="blog-category">Sustainability</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 18, 2026</span>
+                  <span><i class="far fa-clock"></i> 5 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="https://i.pravatar.cc/36?img=7" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">Dr. Raj Patel</span>
+                </div>
+                <h3>Reducing Carbon Emissions Through Intelligent Traffic Flow</h3>
+                <p>Smart traffic management can cut urban emissions by 25% by reducing idle time and optimizing route efficiency across city networks.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-image" style="background-image:url('images/img4.webp')">
+                <div class="blog-category">Analytics</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 14, 2026</span>
+                  <span><i class="far fa-clock"></i> 4 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="https://i.pravatar.cc/36?img=9" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">Aisha Al-Rashid</span>
+                </div>
+                <h3>Data-Driven City Planning: Analytics for Smarter Infrastructure</h3>
+                <p>How city planners are using real-time traffic analytics to make informed decisions about infrastructure investments and urban development.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-image" style="background-image:url('images/img5.webp')">
+                <div class="blog-category">Smart City</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 10, 2026</span>
+                  <span><i class="far fa-clock"></i> 5 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="https://i.pravatar.cc/36?img=11" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">James Mitchell</span>
+                </div>
+                <h3>Integrating IoT Sensors with AI Traffic Management Systems</h3>
+                <p>IoT sensors provide the real-time data backbone that powers AI traffic prediction, enabling cities to respond instantly to changing conditions.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-image" style="background-image:url('images/img6.webp')">
+                <div class="blog-category">AI & Machine Learning</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 5, 2026</span>
+                  <span><i class="far fa-clock"></i> 8 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="images/pic2.webp" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">Dr. Elena Vasquez</span>
+                </div>
+                <h3>Computer Vision in Traffic Management: From Cameras to Insights</h3>
+                <p>How computer vision technology is transforming traffic cameras into intelligent sensors that detect, classify, and predict vehicle behavior.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+
+            <article class="blog-card">
+              <div class="blog-image" style="background-image:url('images/img7.webp')">
+                <div class="blog-category">Emergency Response</div>
+              </div>
+              <div class="blog-content">
+                <div class="blog-meta">
+                  <span><i class="far fa-calendar"></i> Jun 1, 2026</span>
+                  <span><i class="far fa-clock"></i> 4 min read</span>
+                </div>
+                <div class="blog-author-row">
+                  <img src="https://i.pravatar.cc/36?img=15" alt="Author" class="blog-author-avatar">
+                  <span class="blog-author-name">Michael Chen</span>
+                </div>
+                <h3>Case Study: How Austin Reduced Emergency Response Times by 45%</h3>
+                <p>Discover how Austin's deployment of AI-powered emergency vehicle priority systems transformed their emergency response capabilities.</p>
+                <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <div class="blog-pagination">
+            <a href="404.html" class="blog-page-btn active">1</a>
+            <a href="404.html" class="blog-page-btn">2</a>
+            <a href="404.html" class="blog-page-btn">3</a>
+            <a href="404.html" class="blog-page-btn">4</a>
+            <span style="display:flex;align-items:center;padding:0 4px;color:var(--text-muted)">...</span>
+            <a href="404.html" class="blog-page-btn">12</a>
+            <a href="404.html" class="blog-page-btn next">Next <i class="fas fa-chevron-right"></i></a>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="blog-sidebar">
+          <!-- Search -->
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-search"></i> Search</h3>
+            <div class="sidebar-search">
+              <input type="text" placeholder="Search...">
+              <button><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-folder"></i> Categories</h3>
+            <div class="sidebar-categories">
+              <div class="sidebar-cat-item"><span>AI & Machine Learning</span><span>12</span></div>
+              <div class="sidebar-cat-item"><span>Smart City</span><span>9</span></div>
+              <div class="sidebar-cat-item"><span>Emergency Response</span><span>7</span></div>
+              <div class="sidebar-cat-item"><span>Parking</span><span>5</span></div>
+              <div class="sidebar-cat-item"><span>Analytics</span><span>6</span></div>
+              <div class="sidebar-cat-item"><span>Sustainability</span><span>4</span></div>
+              <div class="sidebar-cat-item"><span>IoT & Sensors</span><span>8</span></div>
+            </div>
+          </div>
+
+          <!-- Popular Posts -->
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-fire"></i> Popular Posts</h3>
+            <div class="sidebar-popular">
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('images/img6.webp')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>How AI is Revolutionizing Urban Traffic Management</h4>
+                  <span><i class="far fa-calendar"></i> Jun 28, 2026</span>
+                </div>
+              </div>
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('images/img2.webp')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>Emergency Vehicle Preemption: Saving Lives with AI</h4>
+                  <span><i class="far fa-calendar"></i> Jun 22, 2026</span>
+                </div>
+              </div>
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('images/img1.webp')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>5 Smart Parking Solutions Reducing Urban Congestion</h4>
+                  <span><i class="far fa-calendar"></i> Jun 25, 2026</span>
+                </div>
+              </div>
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('images/img3.webp')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>Reducing Carbon Emissions Through Intelligent Traffic Flow</h4>
+                  <span><i class="far fa-calendar"></i> Jun 18, 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="sidebar-widget sidebar-newsletter">
+            <h3 class="sidebar-widget-title"><i class="fas fa-envelope"></i> Newsletter</h3>
+            <p>Get the latest smart city insights and product updates delivered to your inbox.</p>
+            <form class="sidebar-newsletter-form" id="sidebarNewsletterForm">
+              <input type="email" placeholder="Your email address" required>
+              <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+
+          <!-- Tags -->
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-tags"></i> Tags</h3>
+            <div class="sidebar-tags">
+              <span class="sidebar-tag">AI</span>
+              <span class="sidebar-tag">Machine Learning</span>
+              <span class="sidebar-tag">Smart Cities</span>
+              <span class="sidebar-tag">IoT</span>
+              <span class="sidebar-tag">Parking</span>
+              <span class="sidebar-tag">Emergency</span>
+              <span class="sidebar-tag">Analytics</span>
+              <span class="sidebar-tag">Sustainability</span>
+              <span class="sidebar-tag">5G</span>
+              <span class="sidebar-tag">Computer Vision</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <div class="footer-grid-bg"></div>
+      <div class="footer-road-lines">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="footer-float-icons">
+        <i class="fas fa-traffic-light"></i>
+        <i class="fas fa-car"></i>
+        <i class="fas fa-robot"></i>
+        <i class="fas fa-satellite-dish"></i>
+        <i class="fas fa-map-marked-alt"></i>
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="footer-newsletter">
+        <div class="newsletter-content">
+          <h3>Stay Ahead of the Curve</h3>
+          <p>Get the latest smart city insights and product updates delivered to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-wrap">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/logo.webp" alt="TrafficAI">
+          </div>
+          <p>Smart traffic management powered by artificial intelligence. Making cities safer, cleaner, and more efficient.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <a href="404.html" style="color:inherit;text-decoration:none"><h4>Product</h4></a>
+          <ul>
+            <li><a href="404.html">Features</a></li>
+            <li><a href="404.html">Pricing</a></li>
+            <li><a href="404.html">Dashboard</a></li>
+            <li><a href="404.html">Integrations</a></li>
+            <li><a href="404.html">API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html">Home</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Documentation</a></li>
+            <li><a href="404.html">FAQ</a></li>
+            <li><a href="404.html">Status</a></li>
+            <li><a href="404.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="404.html">Terms of Service</a></li>
+            <li><a href="404.html">Cookie Policy</a></li>
+            <li><a href="404.html">GDPR</a></li>
+            <li><a href="404.html">SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TrafficAI. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4361ee" />
+        <stop offset="100%" stop-color="#f72585" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <script src="js/app.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/slider.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Category filter
+      const catFilters = document.querySelectorAll('.blog-cat-filter');
+      catFilters.forEach(filter => {
+        filter.addEventListener('click', () => {
+          catFilters.forEach(f => f.classList.remove('active'));
+          filter.classList.add('active');
+        });
+      });
+
+      // Pagination
+      const pageBtns = document.querySelectorAll('.blog-page-btn');
+      pageBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('next')) return;
+          pageBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Sidebar newsletter
+      const sidebarNewsletter = document.getElementById('sidebarNewsletterForm');
+      if (sidebarNewsletter) {
+        sidebarNewsletter.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = sidebarNewsletter.querySelector('button');
+          const input = sidebarNewsletter.querySelector('input');
+          btn.innerHTML = 'Subscribed! <i class="fas fa-check"></i>';
+          input.value = '';
+          setTimeout(() => {
+            btn.innerHTML = 'Subscribe <i class="fas fa-paper-plane"></i>';
+          }, 2500);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

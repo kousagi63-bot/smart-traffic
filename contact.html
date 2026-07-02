@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficAI — Contact Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+
+
+  <!-- Custom cursor elements -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ripple" id="cursorRipple"></div>
+
+  <!-- ===== STICKY GLASS NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.webp" alt="TrafficAI">
+      </a>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="login.html" class="nav-btn">Sign In</a>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CONTACT HERO ===== -->
+  <section class="contact-hero">
+    <div class="contact-hero-bg">
+      <div class="contact-video-wrapper">
+        <video class="contact-video" autoplay muted loop playsinline>
+          <source src="contact.mp4" type="video/mp4">
+        </video>
+        <div class="contact-video-overlay"></div>
+      </div>
+      <div class="contact-hero-gradient"></div>
+      <div class="contact-hero-particles" id="heroParticles"></div>
+    </div>
+    <div class="container contact-hero-content">
+      <span class="section-badge">Contact Us</span>
+      <h1 class="section-title">Get In <span class="gradient-text">Touch</span></h1>
+      <p class="section-desc" style="max-width:600px;margin:0 auto 40px">Have questions about TrafficAI? Our team is ready to help you transform your city's traffic management.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-top reveal">
+        <div class="contact-map-wrap">
+          <div id="contactMap" class="contact-map"></div>
+          <div class="map-overlay-info">
+            <div class="map-pin animated-pin">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>San Francisco HQ</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm">
+            <div class="form-header">
+              <h3>Send Us a Message</h3>
+              <p>We'll get back within 24 hours</p>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" placeholder="Your Name" required>
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Your Email" required>
+                <i class="fas fa-envelope"></i>
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="text" placeholder="Subject">
+              <i class="fas fa-tag"></i>
+            </div>
+            <div class="form-group">
+              <textarea placeholder="Your Message" rows="5" required></textarea>
+              <i class="fas fa-comment"></i>
+            </div>
+            <button type="submit" class="btn btn-primary contact-btn">
+              <span class="btn-text">Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="office-grid reveal" style="transition-delay:0.15s">
+        <div class="office-card">
+          <div class="office-card-bg" style="background-image:url('images/paris.webp')"></div>
+          <div class="office-card-content">
+            <div class="office-icon"><i class="fas fa-building"></i></div>
+            <h4>San Francisco</h4>
+            <p class="office-address">123 Innovation Drive, San Francisco, CA 94105</p>
+            <div class="office-contact-row">
+              <span><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</span>
+              <span><i class="fas fa-envelope"></i> sf@trafficai.com</span>
+            </div>
+          </div>
+        </div>
+        <div class="office-card">
+          <div class="office-card-bg" style="background-image:url('images/newyork.webp')"></div>
+          <div class="office-card-content">
+            <div class="office-icon"><i class="fas fa-city"></i></div>
+            <h4>New York</h4>
+            <p class="office-address">456 Broadway, Suite 200, New York, NY 10013</p>
+            <div class="office-contact-row">
+              <span><i class="fas fa-phone-alt"></i> +1 (555) 234-5678</span>
+              <span><i class="fas fa-envelope"></i> nyc@trafficai.com</span>
+            </div>
+          </div>
+        </div>
+        <div class="office-card">
+          <div class="office-card-bg" style="background-image:url('images/london.webp')"></div>
+          <div class="office-card-content">
+            <div class="office-icon"><i class="fas fa-globe-europe"></i></div>
+            <h4>London</h4>
+            <p class="office-address">78 Victoria Street, London SW1E 5JD, UK</p>
+            <div class="office-contact-row">
+              <span><i class="fas fa-phone-alt"></i> +44 20 7123 4567</span>
+              <span><i class="fas fa-envelope"></i> london@trafficai.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-bottom reveal" style="transition-delay:0.3s">
+        <div class="hours-card">
+          <div class="hours-icon"><i class="fas fa-clock"></i></div>
+          <div class="hours-content">
+            <h4>Working Hours</h4>
+            <div class="hours-list">
+              <div class="hours-row">
+                <span class="hours-day">Monday – Friday</span>
+                <span class="hours-time">9:00 AM – 6:00 PM</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Saturday</span>
+                <span class="hours-time">10:00 AM – 4:00 PM</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Sunday</span>
+                <span class="hours-time hours-closed">Closed</span>
+              </div>
+              <div class="hours-row hours-row-highlight">
+                <span class="hours-day">Emergency Support</span>
+                <span class="hours-time">24/7 — <span class="text-primary">Always Available</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-social-card">
+          <div class="social-icon-big"><i class="fas fa-share-nodes"></i></div>
+          <h4>Follow Us</h4>
+          <p>Stay connected for the latest updates</p>
+          <div class="contact-social-icons">
+            <a href="404.html" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="404.html" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <div class="footer-grid-bg"></div>
+      <div class="footer-road-lines">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="footer-float-icons">
+        <i class="fas fa-traffic-light"></i>
+        <i class="fas fa-car"></i>
+        <i class="fas fa-robot"></i>
+        <i class="fas fa-satellite-dish"></i>
+        <i class="fas fa-map-marked-alt"></i>
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="footer-newsletter">
+        <div class="newsletter-content">
+          <h3>Stay Ahead of the Curve</h3>
+          <p>Get the latest smart city insights and product updates delivered to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-wrap">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/logo.webp" alt="TrafficAI">
+          </div>
+          <p>Smart traffic management powered by artificial intelligence. Making cities safer, cleaner, and more efficient.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <a href="404.html" style="color:inherit;text-decoration:none"><h4>Product</h4></a>
+          <ul>
+            <li><a href="404.html">Features</a></li>
+            <li><a href="404.html">Pricing</a></li>
+            <li><a href="404.html">Dashboard</a></li>
+            <li><a href="404.html">Integrations</a></li>
+            <li><a href="404.html">API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html">Home</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Documentation</a></li>
+            <li><a href="404.html">FAQ</a></li>
+            <li><a href="404.html">Status</a></li>
+            <li><a href="404.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="404.html">Terms of Service</a></li>
+            <li><a href="404.html">Cookie Policy</a></li>
+            <li><a href="404.html">GDPR</a></li>
+            <li><a href="404.html">SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TrafficAI. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4361ee" />
+        <stop offset="100%" stop-color="#f72585" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/slider.js"></script>
+</body>
+</html>

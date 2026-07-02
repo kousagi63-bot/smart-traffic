@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrafficAI — The Future of Urban Traffic: How Deep Learning Is Reshaping City Mobility</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+
+
+  <!-- Custom cursor elements -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ripple" id="cursorRipple"></div>
+
+  <!-- ===== STICKY GLASS NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/logo.webp" alt="TrafficAI">
+      </a>
+      <div class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+          <li><a href="blog.html" class="nav-link active">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-right">
+          <a href="login.html" class="nav-btn">Sign In</a>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== BLOG DETAIL HERO ===== -->
+  <section class="blog-detail-hero">
+    <div class="blog-detail-hero-bg">
+      <img class="blog-detail-hero-img" src="https://images.unsplash.com/photo-1579033461380-adb47c3eb938?w=1920&h=800&fit=crop" alt="Smart city traffic">
+      <div class="blog-detail-hero-overlay"></div>
+    </div>
+    <div class="container blog-detail-hero-content">
+      <span class="blog-category">AI & Machine Learning</span>
+      <h1 class="blog-detail-title">The Future of Urban Traffic: How Deep Learning Is Reshaping City Mobility</h1>
+      <div class="blog-detail-meta">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="images/pic2.webp" alt="Author" class="blog-author-avatar">
+          <span class="blog-author-name">Dr. Elena Vasquez</span>
+        </div>
+        <span><i class="far fa-calendar"></i> June 28, 2026</span>
+        <span><i class="far fa-clock"></i> 7 min read</span>
+        <span><i class="far fa-comment"></i> 12 Comments</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG DETAIL MAIN ===== -->
+  <section class="blog-detail-main">
+    <div class="container">
+      <div class="blog-detail-layout">
+        <!-- Article -->
+        <article class="blog-article">
+          <div class="blog-article-body">
+            <p>Urban traffic congestion is one of the most pressing challenges facing modern cities. As populations grow and vehicle numbers surge, traditional traffic management systems struggle to keep pace. Enter deep learning — a subset of artificial intelligence that is revolutionizing how cities understand, predict, and manage traffic flow.</p>
+
+            <p>TrafficAI's deep learning models analyze billions of data points daily from cameras, sensors, GPS devices, and connected vehicles to predict traffic patterns with 98% accuracy. This predictive capability allows city traffic managers to proactively manage congestion rather than reactively respond to it.</p>
+
+            <h2>The Power of Predictive Traffic Modeling</h2>
+
+            <p>Traditional traffic management relies on historical data and simple rule-based systems. While effective for routine patterns, these approaches fail when faced with unexpected events — accidents, special events, weather disruptions, or emergency situations.</p>
+
+            <p>Deep learning models, by contrast, learn complex patterns from massive datasets. They can identify subtle correlations that humans would never notice:</p>
+
+            <ul>
+              <li><strong>Weather impact correlation</strong> — How a 10% chance of rain affects traffic flow on specific corridors</li>
+              <li><strong>Event propagation</strong> — How a single accident on a highway triggers congestion patterns across the entire city network</li>
+              <li><strong>Temporal patterns</strong> — Subtle shifts in rush hour timing based on day of week, season, and local events</li>
+              <li><strong>Multi-modal interactions</strong> — How pedestrian, bicycle, and public transit movements interact with vehicle traffic</li>
+            </ul>
+
+            <figure class="blog-article-image">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&h=450&fit=crop" alt="Traffic analytics dashboard">
+              <figcaption>TrafficAI's predictive analytics dashboard showing real-time congestion forecasts.</figcaption>
+            </figure>
+
+            <h2>Real-Time Adaptive Signal Control</h2>
+
+            <p>Perhaps the most impactful application of deep learning in traffic management is adaptive signal control. Unlike traditional traffic lights that operate on fixed timers or simple sensor-based triggers, AI-powered signals continuously optimize their timing based on real-time conditions.</p>
+
+            <p>TrafficAI's system processes data from cameras, radar sensors, and connected vehicles at each intersection, then adjusts signal timing in milliseconds. The results are dramatic:</p>
+
+            <ul>
+              <li>40% reduction in average wait times at intersections</li>
+              <li>25% decrease in overall travel times across optimized corridors</li>
+              <li>30% reduction in unnecessary stops, reducing fuel consumption</li>
+              <li>20% improvement in intersection throughput during peak hours</li>
+            </ul>
+
+            <blockquote>
+              <p>"The adaptive signal control system from TrafficAI has transformed how we manage our city's traffic. What used to require hours of manual analysis is now handled automatically in real-time, with better results than we ever achieved manually."</p>
+              <cite>— Sarah Johnson, Transportation Director, City of Austin</cite>
+            </blockquote>
+
+            <h2>Computer Vision for Traffic Monitoring</h2>
+
+            <p>Deep learning-powered computer vision has turned ordinary traffic cameras into intelligent sensors. TrafficAI's camera analytics system can:</p>
+
+            <ul>
+              <li>Detect and classify vehicles (car, truck, bus, motorcycle, bicycle) with 96% accuracy</li>
+              <li>Track vehicle trajectories to predict potential collision points</li>
+              <li>Identify incidents (accidents, stalled vehicles, debris) within seconds</li>
+              <li>Count pedestrian and cyclist volumes for safety analysis</li>
+              <li>Monitor parking occupancy in real-time</li>
+            </ul>
+
+            <figure class="blog-article-image">
+              <img src="https://images.unsplash.com/photo-1489875347897-49f64b51c1f8?w=800&h=450&fit=crop" alt="AI camera monitoring">
+              <figcaption>AI-powered computer vision detects and classifies vehicles in real-time.</figcaption>
+            </figure>
+
+            <h2>The Green Wave: Emergency Vehicle Priority</h2>
+
+            <p>One of the most life-saving applications of AI traffic management is emergency vehicle preemption. When an ambulance, fire truck, or police vehicle needs to reach its destination urgently, every second counts.</p>
+
+            <p>TrafficAI's emergency priority system automatically detects emergency vehicles and creates a green wave corridor — turning traffic lights green along the vehicle's route while holding cross-traffic at red. This system has reduced emergency response times by up to 50% in deployed cities.</p>
+
+            <h2>Data Privacy and Security</h2>
+
+            <p>With great data comes great responsibility. TrafficAI processes anonymized, aggregated data and never stores personally identifiable information. All video processing happens at the edge (on the camera itself), with only anonymized metadata transmitted to the cloud. Our platform is SOC 2 Type II certified and GDPR compliant.</p>
+
+            <h2>What's Next for AI in Traffic Management</h2>
+
+            <p>The future of urban traffic management lies in deeper integration between AI systems and vehicle-to-everything (V2X) communication. As connected and autonomous vehicles become more prevalent, TrafficAI's platform will be able to communicate directly with vehicles, providing route guidance that optimizes not just individual journeys but the entire city traffic network.</p>
+
+            <p>We're also exploring reinforcement learning approaches that allow traffic signals to learn optimal strategies through trial and error in simulated environments, then deploy those strategies in the real world with proven performance guarantees.</p>
+
+            <p>The age of reactive traffic management is ending. With deep learning, cities can finally get ahead of congestion — predicting it, preventing it, and creating smoother, safer, and more sustainable urban mobility for everyone.</p>
+          </div>
+
+          <!-- Share -->
+          <div class="blog-article-share">
+            <span>Share this article:</span>
+            <a href="404.html" class="blog-share-btn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" class="blog-share-btn"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="blog-share-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="blog-share-btn"><i class="fab fa-link"></i></a>
+          </div>
+
+          <!-- Author Bio -->
+          <div class="blog-author-bio">
+            <img src="images/pic2.webp" alt="Dr. Elena Vasquez" class="blog-author-avatar">
+            <div class="blog-author-bio-info">
+              <h4>Dr. Elena Vasquez</h4>
+              <span>CEO & Co-Founder, TrafficAI</span>
+              <p>Dr. Elena Vasquez is the CEO and Co-Founder of TrafficAI. Former Stanford AI professor with 15+ years in machine learning research, she leads the company's vision for AI-powered urban mobility. She has published over 40 research papers and holds 12 patents in intelligent transportation systems.</p>
+            </div>
+          </div>
+
+          <!-- Comments -->
+          <div class="blog-comments">
+            <h3 class="blog-comments-title">Comments <span>5</span></h3>
+
+            <div class="blog-comment">
+              <img src="https://i.pravatar.cc/44?img=32" alt="Commenter" class="blog-comment-avatar">
+              <div class="blog-comment-body">
+                <div class="blog-comment-author">David Chen</div>
+                <span class="blog-comment-date">June 29, 2026 at 10:23 AM</span>
+                <p class="blog-comment-text">Excellent article! The predictive traffic modeling section was particularly enlightening. I'd love to see a follow-up on how reinforcement learning is being applied in production environments.</p>
+                <span class="blog-comment-reply"><i class="fas fa-reply"></i> Reply</span>
+              </div>
+            </div>
+
+            <div class="blog-comment">
+              <img src="https://i.pravatar.cc/44?img=20" alt="Commenter" class="blog-comment-avatar">
+              <div class="blog-comment-body">
+                <div class="blog-comment-author">Maria Santos</div>
+                <span class="blog-comment-date">June 29, 2026 at 2:15 PM</span>
+                <p class="blog-comment-text">We've been using TrafficAI in Barcelona for 6 months now. The 40% congestion reduction is real. Our residents are spending an average of 12 minutes less per commute. Incredible technology!</p>
+                <span class="blog-comment-reply"><i class="fas fa-reply"></i> Reply</span>
+              </div>
+            </div>
+
+            <div class="blog-comment reply">
+              <img src="images/pic2.webp" alt="Commenter" class="blog-comment-avatar">
+              <div class="blog-comment-body">
+                <div class="blog-comment-author">Dr. Elena Vasquez</div>
+                <span class="blog-comment-date">June 29, 2026 at 3:00 PM</span>
+                <p class="blog-comment-text">Thank you, Maria! Barcelona has been a fantastic partner. The data from your deployment has helped us improve our models significantly.</p>
+                <span class="blog-comment-reply"><i class="fas fa-reply"></i> Reply</span>
+              </div>
+            </div>
+
+            <div class="blog-comment">
+              <img src="https://i.pravatar.cc/44?img=45" alt="Commenter" class="blog-comment-avatar">
+              <div class="blog-comment-body">
+                <div class="blog-comment-author">James Wilson</div>
+                <span class="blog-comment-date">June 28, 2026 at 6:45 PM</span>
+                <p class="blog-comment-text">Question about data privacy — how do you handle video footage from traffic cameras? Is it stored or processed in real-time and discarded? Would appreciate more details on the edge processing architecture.</p>
+                <span class="blog-comment-reply"><i class="fas fa-reply"></i> Reply</span>
+              </div>
+            </div>
+
+            <div class="blog-comment">
+              <img src="https://i.pravatar.cc/44?img=11" alt="Commenter" class="blog-comment-avatar">
+              <div class="blog-comment-body">
+                <div class="blog-comment-author">Priya Sharma</div>
+                <span class="blog-comment-date">June 28, 2026 at 9:30 PM</span>
+                <p class="blog-comment-text">The 50% reduction in emergency response times is remarkable. Has there been any study on the impact on patient outcomes specifically? That would be a powerful metric to share.</p>
+                <span class="blog-comment-reply"><i class="fas fa-reply"></i> Reply</span>
+              </div>
+            </div>
+
+            <!-- Comment Form -->
+            <div class="blog-comment-form">
+              <h4>Leave a Comment</h4>
+              <form id="commentForm">
+                <div class="comment-form-row">
+                  <div class="comment-form-group">
+                    <input type="text" placeholder="Your Name" required>
+                  </div>
+                  <div class="comment-form-group">
+                    <input type="email" placeholder="Your Email" required>
+                  </div>
+                </div>
+                <div class="comment-form-group">
+                  <textarea placeholder="Your Comment" required></textarea>
+                </div>
+                <button type="submit" class="comment-submit-btn">Post Comment <i class="fas fa-paper-plane"></i></button>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="blog-sidebar">
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-search"></i> Search</h3>
+            <div class="sidebar-search">
+              <input type="text" placeholder="Search...">
+              <button><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-folder"></i> Categories</h3>
+            <div class="sidebar-categories">
+              <div class="sidebar-cat-item"><span>AI & Machine Learning</span><span>12</span></div>
+              <div class="sidebar-cat-item"><span>Smart City</span><span>9</span></div>
+              <div class="sidebar-cat-item"><span>Emergency Response</span><span>7</span></div>
+              <div class="sidebar-cat-item"><span>Parking</span><span>5</span></div>
+              <div class="sidebar-cat-item"><span>Analytics</span><span>6</span></div>
+              <div class="sidebar-cat-item"><span>Sustainability</span><span>4</span></div>
+              <div class="sidebar-cat-item"><span>IoT & Sensors</span><span>8</span></div>
+            </div>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-fire"></i> Popular Posts</h3>
+            <div class="sidebar-popular">
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('https://images.unsplash.com/photo-1579033461380-adb47c3eb938?w=70&h=70&fit=crop')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>How AI is Revolutionizing Urban Traffic Management</h4>
+                  <span><i class="far fa-calendar"></i> Jun 28, 2026</span>
+                </div>
+              </div>
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('images/img2.webp')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>Emergency Vehicle Preemption: Saving Lives with AI</h4>
+                  <span><i class="far fa-calendar"></i> Jun 22, 2026</span>
+                </div>
+              </div>
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('images/img1.webp')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>5 Smart Parking Solutions Reducing Urban Congestion</h4>
+                  <span><i class="far fa-calendar"></i> Jun 25, 2026</span>
+                </div>
+              </div>
+              <div class="sidebar-popular-item">
+                <div class="sidebar-popular-img" style="background-image:url('images/img3.webp')"></div>
+                <div class="sidebar-popular-info">
+                  <h4>Reducing Carbon Emissions Through Intelligent Traffic Flow</h4>
+                  <span><i class="far fa-calendar"></i> Jun 18, 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-widget sidebar-newsletter">
+            <h3 class="sidebar-widget-title"><i class="fas fa-envelope"></i> Newsletter</h3>
+            <p>Get the latest smart city insights and product updates delivered to your inbox.</p>
+            <form class="sidebar-newsletter-form" id="sidebarNewsletterForm">
+              <input type="email" placeholder="Your email address" required>
+              <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+
+          <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title"><i class="fas fa-tags"></i> Tags</h3>
+            <div class="sidebar-tags">
+              <span class="sidebar-tag">AI</span>
+              <span class="sidebar-tag">Machine Learning</span>
+              <span class="sidebar-tag">Smart Cities</span>
+              <span class="sidebar-tag">IoT</span>
+              <span class="sidebar-tag">Parking</span>
+              <span class="sidebar-tag">Emergency</span>
+              <span class="sidebar-tag">Analytics</span>
+              <span class="sidebar-tag">Sustainability</span>
+              <span class="sidebar-tag">5G</span>
+              <span class="sidebar-tag">Computer Vision</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED POSTS ===== -->
+  <section class="blog-related">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Related Articles</span>
+        <h2 class="section-title">You May Also <span class="gradient-text">Like</span></h2>
+        <p class="section-desc">Continue exploring insights from our team of traffic management experts.</p>
+      </div>
+      <div class="blog-related-grid">
+        <article class="blog-card">
+          <div class="blog-image" style="background-image:url('images/img2.webp')">
+            <div class="blog-category">Emergency Response</div>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span><i class="far fa-calendar"></i> Jun 22, 2026</span>
+              <span><i class="far fa-clock"></i> 6 min read</span>
+            </div>
+            <h3>Emergency Vehicle Preemption: How AI Is Saving Critical Minutes</h3>
+            <p>AI-powered traffic signal preemption creates green wave corridors for emergency vehicles, reducing response times by up to 50%.</p>
+            <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-image" style="background-image:url('images/img1.webp')">
+            <div class="blog-category">Smart City</div>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span><i class="far fa-calendar"></i> Jun 25, 2026</span>
+              <span><i class="far fa-clock"></i> 4 min read</span>
+            </div>
+            <h3>5 Smart Parking Solutions That Are Reducing Urban Congestion</h3>
+            <p>Smart parking systems use real-time data and predictive analytics to help drivers find spots faster, reducing circling traffic by up to 30%.</p>
+            <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-image" style="background-image:url('images/img3.webp')">
+            <div class="blog-category">Sustainability</div>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <span><i class="far fa-calendar"></i> Jun 18, 2026</span>
+              <span><i class="far fa-clock"></i> 5 min read</span>
+            </div>
+            <h3>Reducing Carbon Emissions Through Intelligent Traffic Flow</h3>
+            <p>Smart traffic management can cut urban emissions by 25% by reducing idle time and optimizing route efficiency across city networks.</p>
+            <a href="404.html" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-bg">
+      <div class="footer-grid-bg"></div>
+      <div class="footer-road-lines">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="footer-float-icons">
+        <i class="fas fa-traffic-light"></i>
+        <i class="fas fa-car"></i>
+        <i class="fas fa-robot"></i>
+        <i class="fas fa-satellite-dish"></i>
+        <i class="fas fa-map-marked-alt"></i>
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </div>
+    <div class="container" style="position:relative;z-index:2">
+      <div class="footer-newsletter">
+        <div class="newsletter-content">
+          <h3>Stay Ahead of the Curve</h3>
+          <p>Get the latest smart city insights and product updates delivered to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-wrap">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </form>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/logo.webp" alt="TrafficAI">
+          </div>
+          <p>Smart traffic management powered by artificial intelligence. Making cities safer, cleaner, and more efficient.</p>
+          <div class="footer-social">
+            <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html"><i class="fab fa-twitter"></i></a>
+            <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html"><i class="fab fa-instagram"></i></a>
+            <a href="404.html"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <a href="404.html" style="color:inherit;text-decoration:none"><h4>Product</h4></a>
+          <ul>
+            <li><a href="404.html">Features</a></li>
+            <li><a href="404.html">Pricing</a></li>
+            <li><a href="404.html">Dashboard</a></li>
+            <li><a href="404.html">Integrations</a></li>
+            <li><a href="404.html">API</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html">Home</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">Documentation</a></li>
+            <li><a href="404.html">FAQ</a></li>
+            <li><a href="404.html">Status</a></li>
+            <li><a href="404.html">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="404.html">Terms of Service</a></li>
+            <li><a href="404.html">Cookie Policy</a></li>
+            <li><a href="404.html">GDPR</a></li>
+            <li><a href="404.html">SLA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TrafficAI. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4361ee" />
+        <stop offset="100%" stop-color="#f72585" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <script src="js/app.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/slider.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Comment form
+      const commentForm = document.getElementById('commentForm');
+      if (commentForm) {
+        commentForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = commentForm.querySelector('.comment-submit-btn');
+          btn.innerHTML = 'Posted! <i class="fas fa-check"></i>';
+          commentForm.reset();
+          setTimeout(() => {
+            btn.innerHTML = 'Post Comment <i class="fas fa-paper-plane"></i>';
+          }, 2500);
+        });
+      }
+
+      // Sidebar newsletter
+      const sidebarNewsletter = document.getElementById('sidebarNewsletterForm');
+      if (sidebarNewsletter) {
+        sidebarNewsletter.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = sidebarNewsletter.querySelector('button');
+          const input = sidebarNewsletter.querySelector('input');
+          btn.innerHTML = 'Subscribed! <i class="fas fa-check"></i>';
+          input.value = '';
+          setTimeout(() => {
+            btn.innerHTML = 'Subscribe <i class="fas fa-paper-plane"></i>';
+          }, 2500);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
